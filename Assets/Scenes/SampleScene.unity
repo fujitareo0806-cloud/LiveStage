@@ -390,6 +390,7 @@ GameObject:
   - component: {fileID: 250523408}
   - component: {fileID: 250523407}
   - component: {fileID: 250523406}
+  - component: {fileID: 250523409}
   m_Layer: 0
   m_Name: AvatarPlaceholder
   m_TagString: Untagged
@@ -485,6 +486,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 250523404}
   m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &250523409
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 250523404}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f887f042d2ebfc4991f0f81747d74c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  beatSourceBehaviour: {fileID: 1392588711}
+  bounceHeight: 0.25
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -633,6 +648,7 @@ GameObject:
   - component: {fileID: 350378155}
   - component: {fileID: 350378154}
   - component: {fileID: 350378153}
+  - component: {fileID: 350378156}
   m_Layer: 0
   m_Name: Spot_L
   m_TagString: Untagged
@@ -675,7 +691,7 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 1, g: 0.3019608, b: 0.6, a: 1}
-  m_Intensity: 60
+  m_Intensity: 25
   m_Range: 20
   m_SpotAngle: 45
   m_InnerSpotAngle: 21.80208
@@ -740,6 +756,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!114 &350378156
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 350378152}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc478d898d7e4b34fbebe0e184705a5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  beatSourceBehaviour: {fileID: 1392588711}
+  pattern: 1
+  pulseStrength: 3
+  sharpness: 3
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -918,6 +950,7 @@ GameObject:
   - component: {fileID: 834037082}
   - component: {fileID: 834037081}
   - component: {fileID: 834037080}
+  - component: {fileID: 834037083}
   m_Layer: 0
   m_Name: Spot_C
   m_TagString: Untagged
@@ -960,7 +993,7 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 60
+  m_Intensity: 25
   m_Range: 20
   m_SpotAngle: 45
   m_InnerSpotAngle: 21.80208
@@ -1025,6 +1058,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!114 &834037083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 834037079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc478d898d7e4b34fbebe0e184705a5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  beatSourceBehaviour: {fileID: 1392588711}
+  pattern: 0
+  pulseStrength: 3
+  sharpness: 3
 --- !u!1 &1092680953
 GameObject:
   m_ObjectHideFlags: 0
@@ -1200,6 +1249,51 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1167951971}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.62182546, y: 13.194484, z: -5.7910724}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1392588710
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1392588712}
+  - component: {fileID: 1392588711}
+  m_Layer: 0
+  m_Name: BeatClock
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1392588711
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1392588710}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d81fe825c68119346917bd0261b0090d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bpm: 120
+--- !u!4 &1392588712
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1392588710}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.62182546, y: 13.194484, z: -5.7910724}
@@ -1548,6 +1642,7 @@ GameObject:
   - component: {fileID: 1957859492}
   - component: {fileID: 1957859491}
   - component: {fileID: 1957859490}
+  - component: {fileID: 1957859493}
   m_Layer: 0
   m_Name: Spot_R
   m_TagString: Untagged
@@ -1590,7 +1685,7 @@ Light:
   m_Type: 0
   m_Shape: 0
   m_Color: {r: 0.3019608, g: 0.9019608, b: 1, a: 1}
-  m_Intensity: 60
+  m_Intensity: 25
   m_Range: 20
   m_SpotAngle: 45
   m_InnerSpotAngle: 21.80208
@@ -1655,6 +1750,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!114 &1957859493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1957859489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc478d898d7e4b34fbebe0e184705a5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  beatSourceBehaviour: {fileID: 1392588711}
+  pattern: 2
+  pulseStrength: 3
+  sharpness: 3
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1673,3 +1784,4 @@ SceneRoots:
   - {fileID: 834037082}
   - {fileID: 1957859492}
   - {fileID: 1167951973}
+  - {fileID: 1392588712}
