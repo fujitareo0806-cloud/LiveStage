@@ -649,6 +649,7 @@ GameObject:
   - component: {fileID: 350378154}
   - component: {fileID: 350378153}
   - component: {fileID: 350378156}
+  - component: {fileID: 350378157}
   m_Layer: 0
   m_Name: Spot_L
   m_TagString: Untagged
@@ -771,7 +772,26 @@ MonoBehaviour:
   beatSourceBehaviour: {fileID: 1392588711}
   pattern: 1
   pulseStrength: 3
-  sharpness: 3
+  sharpness: 1.5
+--- !u!114 &350378157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 350378152}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1248e34cf3b5a946a1f6f7e8ef30bbd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  beamShader: {fileID: 4800000, guid: 792b84b2a7abc7d4ca2891612bb05000, type: 3}
+  brightness: 0.5
+  restBrightness: 0
+  edgePower: 3
+  lengthPower: 1.5
+  nearFadeDistance: 3
+  segments: 32
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -951,6 +971,7 @@ GameObject:
   - component: {fileID: 834037081}
   - component: {fileID: 834037080}
   - component: {fileID: 834037083}
+  - component: {fileID: 834037084}
   m_Layer: 0
   m_Name: Spot_C
   m_TagString: Untagged
@@ -1073,7 +1094,26 @@ MonoBehaviour:
   beatSourceBehaviour: {fileID: 1392588711}
   pattern: 0
   pulseStrength: 3
-  sharpness: 3
+  sharpness: 1.5
+--- !u!114 &834037084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 834037079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1248e34cf3b5a946a1f6f7e8ef30bbd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  beamShader: {fileID: 4800000, guid: 792b84b2a7abc7d4ca2891612bb05000, type: 3}
+  brightness: 0.5
+  restBrightness: 0
+  edgePower: 3
+  lengthPower: 1.5
+  nearFadeDistance: 3
+  segments: 32
 --- !u!1 &1092680953
 GameObject:
   m_ObjectHideFlags: 0
@@ -1643,6 +1683,7 @@ GameObject:
   - component: {fileID: 1957859491}
   - component: {fileID: 1957859490}
   - component: {fileID: 1957859493}
+  - component: {fileID: 1957859494}
   m_Layer: 0
   m_Name: Spot_R
   m_TagString: Untagged
@@ -1765,7 +1806,26 @@ MonoBehaviour:
   beatSourceBehaviour: {fileID: 1392588711}
   pattern: 2
   pulseStrength: 3
-  sharpness: 3
+  sharpness: 1.5
+--- !u!114 &1957859494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1957859489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1248e34cf3b5a946a1f6f7e8ef30bbd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  beamShader: {fileID: 4800000, guid: 792b84b2a7abc7d4ca2891612bb05000, type: 3}
+  brightness: 0.5
+  restBrightness: 0
+  edgePower: 3
+  lengthPower: 1.5
+  nearFadeDistance: 3
+  segments: 32
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
