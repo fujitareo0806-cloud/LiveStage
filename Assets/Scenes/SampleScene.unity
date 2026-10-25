@@ -151,7 +151,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16804d230c5abbf4d9129694887a8af3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sourceBehaviour: {fileID: 1631223016}
+  sourceBehaviour: {fileID: 1275017771}
 --- !u!4 &15634690
 Transform:
   m_ObjectHideFlags: 0
@@ -1315,7 +1315,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f6120f022771274086d6729b1b8e1a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sourceBehaviour: {fileID: 1631223016}
+  sourceBehaviour: {fileID: 1275017771}
   gainPerCheer: 0.0175
   decayRate: 0.25
   showDebugBar: 1
@@ -1381,6 +1381,54 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1167951971}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.62182546, y: 13.194484, z: -5.7910724}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1275017770
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1275017772}
+  - component: {fileID: 1275017771}
+  m_Layer: 0
+  m_Name: AudienceInput_Network
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1275017771
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1275017770}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76775943c325ddf40bf2e55b408cbc17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  serverUrl: ws://localhost:8080/?role=stage
+  maxEventsPerFrame: 2000
+  reconnectDelaySeconds: 2
+  showDebugLabel: 1
+--- !u!4 &1275017772
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1275017770}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.62182546, y: 13.194484, z: -5.7910724}
@@ -1463,7 +1511,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07dd95dc337934a4fa57cd2c1b4eb1c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sourceBehaviour: {fileID: 1631223016}
+  sourceBehaviour: {fileID: 1275017771}
   penlightPrefab: {fileID: 7719696038589530276, guid: 81477b9cbe4505b4280fe03fe1f002db,
     type: 3}
   instancedShader: {fileID: 4800000, guid: e87c4b6292c48924bb977d4064601549, type: 3}
@@ -1505,12 +1553,12 @@ GameObject:
   - component: {fileID: 1631223017}
   - component: {fileID: 1631223016}
   m_Layer: 0
-  m_Name: AudienceInput
+  m_Name: AudienceInput_Mock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1631223016
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1959,3 +2007,4 @@ SceneRoots:
   - {fileID: 1167951973}
   - {fileID: 1392588712}
   - {fileID: 1147132141}
+  - {fileID: 1275017772}

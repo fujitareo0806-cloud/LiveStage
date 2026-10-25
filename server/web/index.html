@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>LiveStage ファン用</title>
+<style>
+  body { margin: 0 auto; max-width: 480px; background: #0b0b14; color: #fff; font-family: sans-serif; text-align: center; }
+  h1 { font-size: 1.1rem; margin: 16px 0 4px; }
+  #status { font-size: .85rem; opacity: .8; margin-bottom: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 12px; }
+  .color { aspect-ratio: 1; border: none; border-radius: 16px; }
+  .color:active { transform: scale(.92); }
+  #cheer {
+    width: calc(100% - 24px); margin: 0 12px 24px; padding: 28px 0;
+    font-size: 1.6rem; font-weight: bold; border: none; border-radius: 16px;
+    background: linear-gradient(90deg, #ff4d99, #4de6ff); color: #fff;
+  }
+  #cheer:active { transform: scale(.97); }
+</style>
+</head>
+<body>
+<h1>ペンライトの色を選ぼう</h1>
+<div id="status">接続中...</div>
+<div class="grid" id="colors"></div>
+<button id="cheer">歓声を送る！</button>
+
+<script>
+  // ★重要: この色の順番は、Unity側の palette（色の一覧）と同じにする。
+  //   赤、緑、青、黄、水色、紫の順。
+  const COLORS = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#00ffff', '#ff00ff'];
+
+  // Unity の AudienceEventType と同じ数字（0 = 色の変更、1 = 歓声）
+  const TYPE_COLOR = 0;
+  const TYPE_CHEER = 1;
+
+  const statusEl = document.getElementById('status');
+  let socket = null;
+
+  // サーバーに接続する。切れたら2秒後に自動で再接続する。
+  function connect() {
+    const protocol = location.protocol === 'https:' ? 'wss' : 'ws';
+    socket = new WebSocket(`${protocol}://${location.host}/?role=fan`);
+    socket.onopen = () => { statusEl.textContent = '接続しました'; };
+    socket.onclose = () => {
+      statusEl.textContent = '切断されました。再接続中...';
+      setTimeout(connect, 2000);
+    };
+  }
+
+  // 「種類 値」の形で送る
+  function send(type, value) {
+    if (socket && socket.readyState === WebSocket.OPEN) {
+      socket.send(`${type} ${value}`);
+    }
+  }
+
+  // 色のボタンを作る
+  const grid = document.getElementById('colors');
+  COLORS.forEach((color, index) => {
+    const button = document.createElement('button');
+    button.className = 'color';
+    button.style.background = color;
+    // pointerdown: 指が触れた瞬間に反応する（clickより遅延が少ない）
+    button.addEventListener('pointerdown', () => send(TYPE_COLOR, index));
+    grid.appendChild(button);
+  });
+
+  document.getElementById('cheer').addEventListener('pointerdown', () => send(TYPE_CHEER, 0));
+
+  connect();
+</script>
+</body>
+</html>
