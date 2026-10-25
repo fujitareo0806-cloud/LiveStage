@@ -12,9 +12,11 @@ const WEB_DIR = path.join(__dirname, 'web');
 // 1人あたり、この間隔（ミリ秒）より短い送信は無視する。連打やいたずら対策。
 const MIN_INTERVAL_MS = 100;
 
-// デモ用の工夫: 最初のファンのペンライトを、Unityの客席の見やすい位置から割り当てる。
-// （26列×20行の客席で、13行目の中央あたり。カメラに映りやすい）
-const FIRST_FAN_ID = 350;
+// 本物のファン専用の席。Unityの客席（26列×20行）の13行目の中ほどにある、12席（ID 344〜355）。
+// Unity側の擬似観客は、この席のペンライトを動かさない。
+// （Unityの Reserved Seat Start / Count と、同じ数字にする）
+const FAN_SEAT_START = 344;
+const FAN_SEAT_COUNT = 12;
 
 // ---------- HTTP: ファン用のWebページを配る ----------
 const server = http.createServer((req, res) => {
@@ -38,7 +40,7 @@ const server = http.createServer((req, res) => {
 // ---------- WebSocket: リアルタイムの通信 ----------
 const wss = new WebSocketServer({ server });
 const stages = new Set(); // ステージ（Unity）の接続の一覧
-let nextFanId = FIRST_FAN_ID;
+let fanCounter = 6; // 最初のファンは、席の中ほど（ID 350、客席の中央）に座る
 
 wss.on('connection', (ws, req) => {
   ws.on('error', console.error); // エラーでサーバーが落ちないようにする
@@ -56,8 +58,8 @@ wss.on('connection', (ws, req) => {
     return;
   }
 
-  // それ以外は、ファンとして扱う
-  const fanId = nextFanId++;
+  // 席は12個。13人目以降は、最初の席から順に、同じ席を共有する（%は、割った余りを求める）
+  const fanId = FAN_SEAT_START + (fanCounter++ % FAN_SEAT_COUNT);
   let lastSentAt = 0;
   console.log(`[fan] #${fanId} 接続`);
 

@@ -151,7 +151,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16804d230c5abbf4d9129694887a8af3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sourceBehaviour: {fileID: 1275017771}
+  sourceBehaviour: {fileID: 167679539}
 --- !u!4 &15634690
 Transform:
   m_ObjectHideFlags: 0
@@ -162,6 +162,53 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &167679538
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 167679540}
+  - component: {fileID: 167679539}
+  m_Layer: 0
+  m_Name: AudienceInput_Mixed
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &167679539
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 167679538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0140ee2c8059a954d829a874b1f72136, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sourceBehaviours:
+  - {fileID: 1631223016}
+  - {fileID: 1275017771}
+--- !u!4 &167679540
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 167679538}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.522631, y: 12.515261, z: -5.9826293}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1315,7 +1362,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f6120f022771274086d6729b1b8e1a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sourceBehaviour: {fileID: 1275017771}
+  sourceBehaviour: {fileID: 167679539}
   gainPerCheer: 0.0175
   decayRate: 0.25
   showDebugBar: 1
@@ -1511,7 +1558,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07dd95dc337934a4fa57cd2c1b4eb1c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sourceBehaviour: {fileID: 1275017771}
+  sourceBehaviour: {fileID: 167679539}
   penlightPrefab: {fileID: 7719696038589530276, guid: 81477b9cbe4505b4280fe03fe1f002db,
     type: 3}
   instancedShader: {fileID: 4800000, guid: e87c4b6292c48924bb977d4064601549, type: 3}
@@ -1558,7 +1605,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1631223016
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1572,8 +1619,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   audienceCount: 520
-  eventsPerSecond: 100
+  eventsPerSecond: 60
   colorCount: 6
+  cheerRatio: 0.03
+  reservedSeatStart: 344
+  reservedSeatCount: 12
 --- !u!4 &1631223017
 Transform:
   m_ObjectHideFlags: 0
@@ -2008,3 +2058,4 @@ SceneRoots:
   - {fileID: 1392588712}
   - {fileID: 1147132141}
   - {fileID: 1275017772}
+  - {fileID: 167679540}

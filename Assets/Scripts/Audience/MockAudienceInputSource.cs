@@ -8,11 +8,20 @@ namespace LiveStage.Audience
     ///   後でWebSocket版に差し替えても演出側は変更不要。
     public sealed class MockAudienceInputSource : MonoBehaviour, IAudienceInputSource
     {
-        // [SerializeField] を付けると、private変数でもInspectorで値を変えられる
         [Header("観客数と入力頻度")]
-        [SerializeField, Min(1)] private int audienceCount = 500;         // 擬似観客の人数
+        [SerializeField, Min(1)] private int audienceCount = 520;         // 擬似観客の人数（ペンライトの本数に合わせる）
         [SerializeField, Min(0.1f)] private float eventsPerSecond = 50f;  // 1秒あたりの入力数
         [SerializeField, Min(1)] private int colorCount = 6;              // ペンライトの色数
+
+        [Header("入力の内訳")]
+        // 入力のうち、歓声の割合。残りは、ペンライトの色の変更。
+        // 本物のファンと混ぜるときは、小さくする（0.03など）。
+        [SerializeField, Range(0f, 1f)] private float cheerRatio = 0.2f;
+
+        [Header("本物のファン専用の席（擬似観客は、この席を動かさない）")]
+        // サーバー（server.js）の FAN_SEAT_START / FAN_SEAT_COUNT と同じ数字にする
+        [SerializeField, Min(0)] private int reservedSeatStart = 344;
+        [SerializeField, Min(0)] private int reservedSeatCount = 12;
 
         public event Action<AudienceEvent> OnEventReceived;
 
@@ -22,34 +31,32 @@ namespace LiveStage.Audience
         public void Connect() => _connected = true;
         public void Disconnect() => _connected = false;
 
-        // OnEnable/OnDisable: このコンポーネントが有効/無効になるたびにUnityが呼ぶ
         private void OnEnable() => Connect();
         private void OnDisable() => Disconnect();
 
-        // Update: 毎フレーム呼ばれる
         private void Update()
         {
             if (!_connected) return;
 
-            // ★重要: 「1フレームにつき1件」にすると、FPSによって入力量が変わってしまう。
-            //   deltaTime（前フレームからの経過秒）を積算して件数を決めることで、
-            //   フレームレートに依存しない入力頻度にしている。
+            // deltaTimeを積算して、今フレームで出す件数を決める。
+            // フレームレートに依存しない入力頻度になる。
             _accumulator += eventsPerSecond * Time.deltaTime;
             int count = (int)_accumulator;
             _accumulator -= count;
 
             for (int i = 0; i < count; i++)
             {
-                // System.Random と区別するため、UnityEngine.Random と明記している
                 int id = UnityEngine.Random.Range(0, audienceCount);
 
-                // 入力の8割はペンライトの色変更、2割は歓声にする
-                AudienceEvent e = UnityEngine.Random.value < 0.8f
+                // ★今回の追加: 本物のファン専用の席は、擬似観客が上書きしないように飛ばす
+                if (id >= reservedSeatStart && id < reservedSeatStart + reservedSeatCount) continue;
+
+                // cheerRatio の確率で歓声、それ以外はペンライトの色の変更
+                AudienceEvent e = UnityEngine.Random.value >= cheerRatio
                     ? new AudienceEvent(AudienceEventType.PenlightColor, id,
                                         UnityEngine.Random.Range(0, colorCount))
                     : new AudienceEvent(AudienceEventType.Cheer, id, 0);
 
-                // structを渡しているので、GC Allocは発生しない
                 OnEventReceived?.Invoke(e);
             }
         }
