@@ -1,27 +1,27 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 namespace LiveStage.Audience
 {
-    /// óM”‚ğ1•b‚²‚Æ‚ÉConsole‚Ö•\¦‚·‚éŠm”F—pƒXƒNƒŠƒvƒgB
+    /// å—ä¿¡æ•°ã‚’1ç§’ã”ã¨ã«Consoleã¸è¡¨ç¤ºã™ã‚‹ç¢ºèªç”¨ã‚¹ã‚¯ãƒªãƒ—ãƒˆã€‚
     public sealed class AudienceEventCounter : MonoBehaviour
     {
-        // šUnity‚ÌƒCƒ“ƒXƒyƒNƒ^[‚ÍƒCƒ“ƒ^[ƒtƒF[ƒXŒ^‚ğ•\¦‚Å‚«‚È‚¢B
-        //   ‚»‚Ì‚½‚ßMonoBehaviourŒ^‚Åó‚¯æ‚èAÀs‚ÉƒLƒƒƒXƒg‚µ‚Ä‚¢‚éB
+        // â˜…Unityã®ã‚¤ãƒ³ã‚¹ãƒšã‚¯ã‚¿ãƒ¼ã¯ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹å‹ã‚’è¡¨ç¤ºã§ããªã„ã€‚
+        //   ãã®ãŸã‚MonoBehaviourå‹ã§å—ã‘å–ã‚Šã€å®Ÿè¡Œæ™‚ã«ã‚­ãƒ£ã‚¹ãƒˆã—ã¦ã„ã‚‹ã€‚
         [SerializeField] private MonoBehaviour sourceBehaviour;
 
         private IAudienceInputSource _source;
         private int _count;
         private float _timer;
 
-        // Awake: Å‰‚É1‰ñ‚¾‚¯ŒÄ‚Î‚ê‚éiOnEnable‚æ‚è‘Oj
+        // Awake: æœ€åˆã«1å›ã ã‘å‘¼ã°ã‚Œã‚‹ï¼ˆOnEnableã‚ˆã‚Šå‰ï¼‰
         private void Awake()
         {
             _source = sourceBehaviour as IAudienceInputSource;
             if (_source == null)
-                Debug.LogWarning("Source Behaviour ‚É IAudienceInputSource ‚ğÀ‘•‚µ‚½ƒRƒ“ƒ|[ƒlƒ“ƒg‚ğİ’è‚µ‚Ä‚­‚¾‚³‚¢");
+                Debug.LogWarning("Source Behaviour ã« IAudienceInputSource ã‚’å®Ÿè£…ã—ãŸã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’è¨­å®šã—ã¦ãã ã•ã„");
         }
 
-        // ƒCƒxƒ“ƒg‚Ìw“Çi+=j‚Æ‰ğœi-=j‚Í•K‚¸ƒZƒbƒg‚Å‘‚­
+        // ã‚¤ãƒ™ãƒ³ãƒˆã®è³¼èª­ï¼ˆ+=ï¼‰ã¨è§£é™¤ï¼ˆ-=ï¼‰ã¯å¿…ãšã‚»ãƒƒãƒˆã§æ›¸ã
         private void OnEnable() { if (_source != null) _source.OnEventReceived += OnReceived; }
         private void OnDisable() { if (_source != null) _source.OnEventReceived -= OnReceived; }
 
@@ -32,8 +32,8 @@ namespace LiveStage.Audience
             _timer += Time.deltaTime;
             if (_timer < 1f) return;
 
-            // 1•b‚É1‰ñ‚¾‚¯‚È‚Ì‚ÅA•¶š—ñ¶¬‚ÌAlloc‚Í‹–—e‚µ‚Ä‚¢‚é
-            Debug.Log($"óM: {_count} Œ/•b");
+            // 1ç§’ã«1å›ã ã‘ãªã®ã§ã€æ–‡å­—åˆ—ç”Ÿæˆã®Allocã¯è¨±å®¹ã—ã¦ã„ã‚‹
+            Debug.Log($"å—ä¿¡: {_count} ä»¶/ç§’");
             _count = 0;
             _timer = 0f;
         }

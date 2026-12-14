@@ -1,18 +1,18 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using LiveStage.Audience;
 using LiveStage.Beat;
 
 namespace LiveStage.Stage
 {
-    /// ‚Ç‚Ì”‚ÅŒõ‚é‚©B
+    /// ã©ã®æ‹ã§å…‰ã‚‹ã‹ã€‚
     public enum BeatPattern
     {
-        EveryBeat, // –ˆ”
-        EvenBeats, // ‹ô””‚¾‚¯i0, 2, 4...j
-        OddBeats   // Šï””‚¾‚¯i1, 3, 5...j
+        EveryBeat, // æ¯æ‹
+        EvenBeats, // å¶æ•°æ‹ã ã‘ï¼ˆ0, 2, 4...ï¼‰
+        OddBeats   // å¥‡æ•°æ‹ã ã‘ï¼ˆ1, 3, 5...ï¼‰
     }
 
-    /// ƒ‰ƒCƒg‚ğA”‚É‡‚í‚¹‚Ä–¾–Å‚³‚¹‚éB·‚èã‚ª‚è“x‚ª‚‚¢‚Ù‚ÇA‹­‚­Œõ‚éB
+    /// ãƒ©ã‚¤ãƒˆã‚’ã€æ‹ã«åˆã‚ã›ã¦æ˜æ»…ã•ã›ã‚‹ã€‚ç››ã‚Šä¸ŠãŒã‚Šåº¦ãŒé«˜ã„ã»ã©ã€å¼·ãå…‰ã‚‹ã€‚
     [RequireComponent(typeof(Light))]
     public sealed class BeatLightPulse : MonoBehaviour
     {
@@ -22,14 +22,14 @@ namespace LiveStage.Stage
         [SerializeField, Min(0f)] private float pulseStrength = 1.5f;
         [SerializeField, Min(0.5f)] private float sharpness = 3f;
 
-        [Header("·‚èã‚ª‚è‚Æ‚Ì˜A“®i‹ó—“‚È‚ç˜A“®‚µ‚È‚¢j")]
+        [Header("ç››ã‚Šä¸ŠãŒã‚Šã¨ã®é€£å‹•ï¼ˆç©ºæ¬„ãªã‚‰é€£å‹•ã—ãªã„ï¼‰")]
         [SerializeField] private MonoBehaviour excitementSourceBehaviour;
-        // Ã‚©‚È‚Æ‚«‚ÆÅ‚’ª‚Ì‚Æ‚«‚ÌAŒõ‚é‹­‚³‚Ì”{—¦
+        // é™ã‹ãªã¨ãã¨æœ€é«˜æ½®ã®ã¨ãã®ã€å…‰ã‚‹å¼·ã•ã®å€ç‡
         [SerializeField, Min(0f)] private float strengthAtRest = 0.4f;
         [SerializeField, Min(0f)] private float strengthAtPeak = 2f;
 
         private IBeatSource _beat;
-        private IExcitementSource _excitement; // ‹ó—“‚Ì‚Æ‚«‚Í null ‚Ì‚Ü‚Ü
+        private IExcitementSource _excitement; // ç©ºæ¬„ã®ã¨ãã¯ null ã®ã¾ã¾
         private Light _light;
         private float _baseIntensity;
 
@@ -41,7 +41,7 @@ namespace LiveStage.Stage
 
             if (_beat == null)
             {
-                Debug.LogError("BeatLightPulse: Beat Source Behaviour ‚É BeatClock ‚ğİ’è‚µ‚Ä‚­‚¾‚³‚¢", this);
+                Debug.LogError("BeatLightPulse: Beat Source Behaviour ã« BeatClock ã‚’è¨­å®šã—ã¦ãã ã•ã„", this);
                 enabled = false;
                 return;
             }
@@ -60,9 +60,9 @@ namespace LiveStage.Stage
 
             float pulse = active ? Mathf.Pow(1f - _beat.BeatPhase, sharpness) : 0f;
 
-            // š¡‰ñ‚Ì•ÏX: ·‚èã‚ª‚è“x‚É‰‚¶‚ÄAŒõ‚é‹­‚³‚ğ•Ï‚¦‚éB
-            //   Lerp(a, b, t) ‚ÍAt‚ª0‚Ì‚Æ‚«aA1‚Ì‚Æ‚«bA‚»‚ÌŠÔ‚ÍŠŠ‚ç‚©‚É‚Â‚È‚®B
-            //   ·‚èã‚ª‚è“x‚Ìw’è‚ª‚È‚¯‚ê‚ÎA”{—¦‚Í1‚Ì‚Ü‚Üi‚±‚ê‚Ü‚Å‚Æ“¯‚¶jB
+            // â˜…ä»Šå›ã®å¤‰æ›´: ç››ã‚Šä¸ŠãŒã‚Šåº¦ã«å¿œã˜ã¦ã€å…‰ã‚‹å¼·ã•ã‚’å¤‰ãˆã‚‹ã€‚
+            //   Lerp(a, b, t) ã¯ã€tãŒ0ã®ã¨ãaã€1ã®ã¨ãbã€ãã®é–“ã¯æ»‘ã‚‰ã‹ã«ã¤ãªãã€‚
+            //   ç››ã‚Šä¸ŠãŒã‚Šåº¦ã®æŒ‡å®šãŒãªã‘ã‚Œã°ã€å€ç‡ã¯1ã®ã¾ã¾ï¼ˆã“ã‚Œã¾ã§ã¨åŒã˜ï¼‰ã€‚
             float multiplier = _excitement != null
                 ? Mathf.Lerp(strengthAtRest, strengthAtPeak, _excitement.Excitement)
                 : 1f;

@@ -1,15 +1,15 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace LiveStage.Audience
 {
-    /// •¡”‚Ì“ü—ÍŒ³i‹[—ŠÏ‹qAWebSocket‚È‚Çj‚ğ‘©‚Ë‚ÄA1‚Â‚Ì“ü—ÍŒ³‚Æ‚µ‚ÄŒ©‚¹‚éB
-    /// šd—v: IAudienceInputSource ‚ğÀ‘•‚µ‚Ä‚¢‚é‚Ì‚ÅA‰‰o‚·‚é‘¤‚ÍA
-    ///   ’†g‚ª1‚Â‚È‚Ì‚©•¡”‚È‚Ì‚©‚ğ’m‚ç‚È‚­‚Ä‚æ‚¢B
+    /// è¤‡æ•°ã®å…¥åŠ›å…ƒï¼ˆæ“¬ä¼¼è¦³å®¢ã€WebSocketãªã©ï¼‰ã‚’æŸã­ã¦ã€1ã¤ã®å…¥åŠ›å…ƒã¨ã—ã¦è¦‹ã›ã‚‹ã€‚
+    /// â˜…é‡è¦: IAudienceInputSource ã‚’å®Ÿè£…ã—ã¦ã„ã‚‹ã®ã§ã€æ¼”å‡ºã™ã‚‹å´ã¯ã€
+    ///   ä¸­èº«ãŒ1ã¤ãªã®ã‹è¤‡æ•°ãªã®ã‹ã‚’çŸ¥ã‚‰ãªãã¦ã‚ˆã„ã€‚
     public sealed class CompositeAudienceInput : MonoBehaviour, IAudienceInputSource
     {
-        [SerializeField] private MonoBehaviour[] sourceBehaviours; // ‘©‚Ë‚½‚¢“ü—ÍŒ³‚Ìˆê——
+        [SerializeField] private MonoBehaviour[] sourceBehaviours; // æŸã­ãŸã„å…¥åŠ›å…ƒã®ä¸€è¦§
 
         public event Action<AudienceEvent> OnEventReceived;
 
@@ -17,13 +17,13 @@ namespace LiveStage.Audience
 
         private void Awake()
         {
-            // –¢İ’è‚Ì‚Æ‚«‚ÍA‹ó‚Ì”z—ñ‚Æ‚µ‚Äˆµ‚¤
+            // æœªè¨­å®šã®ã¨ãã¯ã€ç©ºã®é…åˆ—ã¨ã—ã¦æ‰±ã†
             MonoBehaviour[] behaviours = sourceBehaviours ?? Array.Empty<MonoBehaviour>();
             List<IAudienceInputSource> list = new List<IAudienceInputSource>();
 
             foreach (MonoBehaviour behaviour in behaviours)
             {
-                // ©•ª©g‚ğ‘©‚Ë‚é‚ÆAƒCƒxƒ“ƒg‚ª–³ŒÀ‚É‰ñ‚è‘±‚¯‚é‚Ì‚ÅAœ‚­
+                // è‡ªåˆ†è‡ªèº«ã‚’æŸã­ã‚‹ã¨ã€ã‚¤ãƒ™ãƒ³ãƒˆãŒç„¡é™ã«å›ã‚Šç¶šã‘ã‚‹ã®ã§ã€é™¤ã
                 if (behaviour == null || ReferenceEquals(behaviour, this)) continue;
 
                 if (behaviour is IAudienceInputSource source)
@@ -32,14 +32,14 @@ namespace LiveStage.Audience
                 }
                 else
                 {
-                    Debug.LogWarning($"CompositeAudienceInput: {behaviour.name} ‚Í IAudienceInputSource ‚Å‚Í‚ ‚è‚Ü‚¹‚ñ", this);
+                    Debug.LogWarning($"CompositeAudienceInput: {behaviour.name} ã¯ IAudienceInputSource ã§ã¯ã‚ã‚Šã¾ã›ã‚“", this);
                 }
             }
 
             _sources = list.ToArray();
         }
 
-        // ‚»‚ê‚¼‚ê‚Ì“ü—ÍŒ³‚ÌƒCƒxƒ“ƒg‚ğA©•ª‚ÌƒCƒxƒ“ƒg‚Æ‚µ‚ÄA‚»‚Ì‚Ü‚Ü“]‘—‚·‚é
+        // ãã‚Œãã‚Œã®å…¥åŠ›å…ƒã®ã‚¤ãƒ™ãƒ³ãƒˆã‚’ã€è‡ªåˆ†ã®ã‚¤ãƒ™ãƒ³ãƒˆã¨ã—ã¦ã€ãã®ã¾ã¾è»¢é€ã™ã‚‹
         private void OnEnable()
         {
             foreach (IAudienceInputSource source in _sources) source.OnEventReceived += Forward;

@@ -1,27 +1,27 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.Rendering;
 using LiveStage.Audience;
 
 namespace LiveStage.Stage
 {
-    /// GPU Instancing‚ÅAƒyƒ“ƒ‰ƒCƒg‚ğ‚Ü‚Æ‚ß‚Ä•`‚­ƒo[ƒWƒ‡ƒ“B
-    /// GameObject‚ğ1–{‚àì‚ç‚¸AuˆÊ’uv‚ÆuFv‚Ì”z—ñ‚¾‚¯‚ğ‚ÂB
+    /// GPU Instancingã§ã€ãƒšãƒ³ãƒ©ã‚¤ãƒˆã‚’ã¾ã¨ã‚ã¦æããƒãƒ¼ã‚¸ãƒ§ãƒ³ã€‚
+    /// GameObjectã‚’1æœ¬ã‚‚ä½œã‚‰ãšã€ã€Œä½ç½®ã€ã¨ã€Œè‰²ã€ã®é…åˆ—ã ã‘ã‚’æŒã¤ã€‚
     public sealed class InstancedPenlightField : MonoBehaviour
     {
-        [Header("“ü—ÍŒ³")]
+        [Header("å…¥åŠ›å…ƒ")]
         [SerializeField] private MonoBehaviour sourceBehaviour;
 
-        [Header("•`‰æ‚Ég‚¤‚à‚Ì")]
-        [SerializeField] private GameObject penlightPrefab; // Œ`iƒƒbƒVƒ…j‚Æ‘å‚«‚³‚ğØ‚è‚é
+        [Header("æç”»ã«ä½¿ã†ã‚‚ã®")]
+        [SerializeField] private GameObject penlightPrefab; // å½¢ï¼ˆãƒ¡ãƒƒã‚·ãƒ¥ï¼‰ã¨å¤§ãã•ã‚’å€Ÿã‚Šã‚‹
         [SerializeField] private Shader instancedShader;    // PenlightInstanced.shader
 
-        [Header("ƒyƒ“ƒ‰ƒCƒg‚Ì”z’u")]
+        [Header("ãƒšãƒ³ãƒ©ã‚¤ãƒˆã®é…ç½®")]
         [SerializeField, Min(1)] private int columns = 25;
         [SerializeField, Min(1)] private int rows = 20;
         [SerializeField, Min(0.1f)] private float spacing = 0.6f;
         [SerializeField] private float heightOffset = 0.25f;
 
-        [Header("F")]
+        [Header("è‰²")]
         [SerializeField] private Color idleColor = new Color(0.15f, 0.15f, 0.15f, 1f);
         [SerializeField]
         private Color[] palette =
@@ -29,7 +29,7 @@ namespace LiveStage.Stage
             Color.red, Color.green, Color.blue, Color.yellow, Color.cyan, Color.magenta
         };
 
-        // 1‰ñ‚Ì•`‰æ–½—ß‚Å‚Ü‚Æ‚ß‚Ä•`‚¯‚é”‚ÌãŒÀ
+        // 1å›ã®æç”»å‘½ä»¤ã§ã¾ã¨ã‚ã¦æã‘ã‚‹æ•°ã®ä¸Šé™
         private const int MaxInstancesPerCall = 1023;
         private static readonly int ColorId = Shader.PropertyToID("_Color");
 
@@ -38,13 +38,13 @@ namespace LiveStage.Stage
         private Material _material;
         private int _total;
 
-        private Matrix4x4[] _matrices;                 // ‘Sƒyƒ“ƒ‰ƒCƒg‚ÌˆÊ’uEŒü‚«E‘å‚«‚³BÅ‰‚É1‰ñ‚¾‚¯ì‚é
-        private Vector4[][] _chunkColors;              // 1,023ŒÂ‚¸‚Â‚É•ª‚¯‚½AF‚Ì”z—ñ
-        private MaterialPropertyBlock[] _chunkBlocks;  // F‚Ì”z—ñ‚ğƒVƒF[ƒ_[‚Ö“n‚·‚½‚ß‚Ì“ü‚ê•¨
-        private bool[] _chunkDirty;                    // F‚ª•Ï‚í‚Á‚½‰ò‚¾‚¯AƒVƒF[ƒ_[‚Ö‘—‚è’¼‚·
+        private Matrix4x4[] _matrices;                 // å…¨ãƒšãƒ³ãƒ©ã‚¤ãƒˆã®ä½ç½®ãƒ»å‘ããƒ»å¤§ãã•ã€‚æœ€åˆã«1å›ã ã‘ä½œã‚‹
+        private Vector4[][] _chunkColors;              // 1,023å€‹ãšã¤ã«åˆ†ã‘ãŸã€è‰²ã®é…åˆ—
+        private MaterialPropertyBlock[] _chunkBlocks;  // è‰²ã®é…åˆ—ã‚’ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã¸æ¸¡ã™ãŸã‚ã®å…¥ã‚Œç‰©
+        private bool[] _chunkDirty;                    // è‰²ãŒå¤‰ã‚ã£ãŸå¡Šã ã‘ã€ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã¸é€ã‚Šç›´ã™
         private Vector4[] _paletteLinear;
         private Vector4 _idleLinear;
-        private Bounds _bounds;                        // ‘S‘Ì‚ªû‚Ü‚é”ÍˆÍi•`‰æ‚Ì”»’è‚É•K—vj
+        private Bounds _bounds;                        // å…¨ä½“ãŒåã¾ã‚‹ç¯„å›²ï¼ˆæç”»ã®åˆ¤å®šã«å¿…è¦ï¼‰
 
         private void Awake()
         {
@@ -53,20 +53,20 @@ namespace LiveStage.Stage
 
             if (_source == null || meshFilter == null || instancedShader == null || palette.Length == 0)
             {
-                Debug.LogError("InstancedPenlightField: Source Behaviour / Penlight Prefab / Instanced Shader / Palette ‚ğİ’è‚µ‚Ä‚­‚¾‚³‚¢", this);
+                Debug.LogError("InstancedPenlightField: Source Behaviour / Penlight Prefab / Instanced Shader / Palette ã‚’è¨­å®šã—ã¦ãã ã•ã„", this);
                 enabled = false;
                 return;
             }
 
             _mesh = meshFilter.sharedMesh;
 
-            // šd—v: ƒCƒ“ƒXƒ^ƒ“ƒVƒ“ƒO‚ğg‚¤‚É‚ÍAƒ}ƒeƒŠƒAƒ‹‘¤‚Å‚à—LŒø‚É‚·‚é•K—v‚ª‚ ‚éB
-            //   ƒR[ƒh‚Åì‚Á‚ÄƒIƒ“‚É‚·‚é‚Ì‚ÅAInspector‚Åİ’è‚µ–Y‚ê‚é‚±‚Æ‚ª‚È‚¢B
+            // â˜…é‡è¦: ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚·ãƒ³ã‚°ã‚’ä½¿ã†ã«ã¯ã€ãƒãƒ†ãƒªã‚¢ãƒ«å´ã§ã‚‚æœ‰åŠ¹ã«ã™ã‚‹å¿…è¦ãŒã‚ã‚‹ã€‚
+            //   ã‚³ãƒ¼ãƒ‰ã§ä½œã£ã¦ã‚ªãƒ³ã«ã™ã‚‹ã®ã§ã€Inspectorã§è¨­å®šã—å¿˜ã‚Œã‚‹ã“ã¨ãŒãªã„ã€‚
             _material = new Material(instancedShader) { enableInstancing = true };
 
-            // šd—v: F‹óŠÔ‚Ì•ÏŠ·B
-            //   ‚±‚ÌƒvƒƒWƒFƒNƒg‚ÍƒŠƒjƒAF‹óŠÔ‚È‚Ì‚ÅAColor‚ğ‚»‚Ì‚Ü‚Ü”z—ñ‚Å“n‚·‚ÆŒ©‚½–Ú‚ª‚¸‚ê‚éB
-            //   .linear ‚Å•ÏŠ·‚µ‚Ä‚©‚ç“n‚·BŒvZ‚ÍÅ‰‚É1‰ñ‚¾‚¯s‚¤B
+            // â˜…é‡è¦: è‰²ç©ºé–“ã®å¤‰æ›ã€‚
+            //   ã“ã®ãƒ—ãƒ­ã‚¸ã‚§ã‚¯ãƒˆã¯ãƒªãƒ‹ã‚¢è‰²ç©ºé–“ãªã®ã§ã€Colorã‚’ãã®ã¾ã¾é…åˆ—ã§æ¸¡ã™ã¨è¦‹ãŸç›®ãŒãšã‚Œã‚‹ã€‚
+            //   .linear ã§å¤‰æ›ã—ã¦ã‹ã‚‰æ¸¡ã™ã€‚è¨ˆç®—ã¯æœ€åˆã«1å›ã ã‘è¡Œã†ã€‚
             _idleLinear = (Vector4)idleColor.linear;
             _paletteLinear = new Vector4[palette.Length];
             for (int i = 0; i < palette.Length; i++)
@@ -80,17 +80,17 @@ namespace LiveStage.Stage
 
         private void OnDestroy()
         {
-            // new Material() ‚Åì‚Á‚½‚à‚Ì‚Í©“®‚Å‚ÍÁ‚¦‚È‚¢‚Ì‚ÅA©•ª‚Å”jŠü‚·‚é
+            // new Material() ã§ä½œã£ãŸã‚‚ã®ã¯è‡ªå‹•ã§ã¯æ¶ˆãˆãªã„ã®ã§ã€è‡ªåˆ†ã§ç ´æ£„ã™ã‚‹
             if (_material != null) Destroy(_material);
         }
 
-        /// ˆÊ’u‚ÆF‚Ì”z—ñ‚ğì‚éBÅ‰‚É1‰ñ‚¾‚¯Às‚·‚éB
-        /// ¦”z’u‚Í‚±‚Ì“_‚ÌˆÊ’u‚ÅŒÅ’è‚³‚ê‚éBÄ¶’†‚É‚±‚ÌƒIƒuƒWƒFƒNƒg‚ğ“®‚©‚µ‚Ä‚à’Ç]‚µ‚È‚¢B
+        /// ä½ç½®ã¨è‰²ã®é…åˆ—ã‚’ä½œã‚‹ã€‚æœ€åˆã«1å›ã ã‘å®Ÿè¡Œã™ã‚‹ã€‚
+        /// â€»é…ç½®ã¯ã“ã®æ™‚ç‚¹ã®ä½ç½®ã§å›ºå®šã•ã‚Œã‚‹ã€‚å†ç”Ÿä¸­ã«ã“ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’å‹•ã‹ã—ã¦ã‚‚è¿½å¾“ã—ãªã„ã€‚
         private void BuildInstances()
         {
             _total = columns * rows;
             _matrices = new Matrix4x4[_total];
-            Vector3 scale = penlightPrefab.transform.localScale; // ƒvƒŒƒnƒu‚Æ“¯‚¶‘å‚«‚³
+            Vector3 scale = penlightPrefab.transform.localScale; // ãƒ—ãƒ¬ãƒãƒ–ã¨åŒã˜å¤§ãã•
 
             for (int r = 0; r < rows; r++)
             {
@@ -102,17 +102,17 @@ namespace LiveStage.Stage
 
                     Vector3 pos = transform.TransformPoint(new Vector3(x, heightOffset, z));
 
-                    // TRS = TranslationiˆÊ’uj, RotationiŒü‚«j, Scalei‘å‚«‚³j‚ğ1‚Â‚Ìs—ñ‚É‚Ü‚Æ‚ß‚é
+                    // TRS = Translationï¼ˆä½ç½®ï¼‰, Rotationï¼ˆå‘ãï¼‰, Scaleï¼ˆå¤§ãã•ï¼‰ã‚’1ã¤ã®è¡Œåˆ—ã«ã¾ã¨ã‚ã‚‹
                     _matrices[index] = Matrix4x4.TRS(pos, transform.rotation, scale);
 
-                    // ‘S‘Ì‚Ì”ÍˆÍ‚ğA1–{‚¸‚ÂL‚°‚È‚ª‚ç‹‚ß‚é
+                    // å…¨ä½“ã®ç¯„å›²ã‚’ã€1æœ¬ãšã¤åºƒã’ãªãŒã‚‰æ±‚ã‚ã‚‹
                     if (index == 0) _bounds = new Bounds(pos, Vector3.zero);
                     else _bounds.Encapsulate(pos);
                 }
             }
-            _bounds.Expand(2f); // ­‚µ—]—T‚ğ‚½‚¹‚é
+            _bounds.Expand(2f); // å°‘ã—ä½™è£•ã‚’æŒãŸã›ã‚‹
 
-            // 1,023ŒÂ‚¸‚Â‚Ìu‰òv‚É•ª‚¯‚é
+            // 1,023å€‹ãšã¤ã®ã€Œå¡Šã€ã«åˆ†ã‘ã‚‹
             int chunkCount = (_total + MaxInstancesPerCall - 1) / MaxInstancesPerCall;
             _chunkColors = new Vector4[chunkCount][];
             _chunkBlocks = new MaterialPropertyBlock[chunkCount];
@@ -125,7 +125,7 @@ namespace LiveStage.Stage
                 for (int j = 0; j < count; j++) _chunkColors[i][j] = _idleLinear;
 
                 _chunkBlocks[i] = new MaterialPropertyBlock();
-                _chunkDirty[i] = true; // Å‰‚Í‘S•”‘—‚é
+                _chunkDirty[i] = true; // æœ€åˆã¯å…¨éƒ¨é€ã‚‹
             }
         }
 
@@ -139,11 +139,11 @@ namespace LiveStage.Stage
                         SetColor(index, _paletteLinear[e.Value % _paletteLinear.Length]);
                         break;
                     }
-                    // CheeriŠ½ºjAClapi”èj‚ÍAŒã‚ÌƒXƒeƒbƒv‚ÅÀ‘•‚·‚é
+                    // Cheerï¼ˆæ­“å£°ï¼‰ã€Clapï¼ˆæ‹æ‰‹ï¼‰ã¯ã€å¾Œã®ã‚¹ãƒ†ãƒƒãƒ—ã§å®Ÿè£…ã™ã‚‹
             }
         }
 
-        /// F‚ğ”z—ñ‚É‘‚«‚Ş‚¾‚¯BÀÛ‚ÉGPU‚Ö‘—‚é‚Ì‚ÍAUpdate‚Å‚Ü‚Æ‚ß‚Äs‚¤B
+        /// è‰²ã‚’é…åˆ—ã«æ›¸ãè¾¼ã‚€ã ã‘ã€‚å®Ÿéš›ã«GPUã¸é€ã‚‹ã®ã¯ã€Updateã§ã¾ã¨ã‚ã¦è¡Œã†ã€‚
         private void SetColor(int index, Vector4 linearColor)
         {
             int chunk = index / MaxInstancesPerCall;
@@ -153,17 +153,17 @@ namespace LiveStage.Stage
 
         private void Update()
         {
-            // •`‰æ‚Ìİ’èBstruct‚È‚Ì‚ÅA–ˆƒtƒŒ[ƒ€ì‚Á‚Ä‚àGC Alloc‚Í‹N‚«‚È‚¢
+            // æç”»ã®è¨­å®šã€‚structãªã®ã§ã€æ¯ãƒ•ãƒ¬ãƒ¼ãƒ ä½œã£ã¦ã‚‚GC Allocã¯èµ·ããªã„
             RenderParams rp = new RenderParams(_material)
             {
-                worldBounds = _bounds,                      // ‚±‚ê‚ğw’è‚µ‚È‚¢‚ÆA•`‰æ‚³‚ê‚È‚¢‚±‚Æ‚ª‚ ‚é
-                shadowCastingMode = ShadowCastingMode.Off,  // ‰e‚Íg‚í‚È‚¢
+                worldBounds = _bounds,                      // ã“ã‚Œã‚’æŒ‡å®šã—ãªã„ã¨ã€æç”»ã•ã‚Œãªã„ã“ã¨ãŒã‚ã‚‹
+                shadowCastingMode = ShadowCastingMode.Off,  // å½±ã¯ä½¿ã‚ãªã„
                 receiveShadows = false
             };
 
             for (int i = 0; i < _chunkColors.Length; i++)
             {
-                // šd—v: F‚ª•Ï‚í‚Á‚½‰ò‚¾‚¯AGPU‚Ö‘—‚è’¼‚·
+                // â˜…é‡è¦: è‰²ãŒå¤‰ã‚ã£ãŸå¡Šã ã‘ã€GPUã¸é€ã‚Šç›´ã™
                 if (_chunkDirty[i])
                 {
                     _chunkBlocks[i].SetVectorArray(ColorId, _chunkColors[i]);
@@ -172,7 +172,7 @@ namespace LiveStage.Stage
 
                 rp.matProps = _chunkBlocks[i];
 
-                // š‚±‚±‚ª–{‘è: 1‰ñ‚Ì–½—ß‚ÅAÅ‘å1,023ŒÂ‚Ìƒyƒ“ƒ‰ƒCƒg‚ğ‚Ü‚Æ‚ß‚Ä•`‚­
+                // â˜…ã“ã“ãŒæœ¬é¡Œ: 1å›ã®å‘½ä»¤ã§ã€æœ€å¤§1,023å€‹ã®ãƒšãƒ³ãƒ©ã‚¤ãƒˆã‚’ã¾ã¨ã‚ã¦æã
                 Graphics.RenderMeshInstanced(rp, _mesh, 0, _matrices,
                                              _chunkColors[i].Length, i * MaxInstancesPerCall);
             }

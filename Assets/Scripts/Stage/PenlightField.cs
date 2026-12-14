@@ -1,32 +1,32 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using LiveStage.Audience;
 
 namespace LiveStage.Stage
 {
-    /// F‚Ì•Ï‚¦•ûBŒv‘ª‚Ì‚½‚ßAInspector‚ÅØ‚è‘Ö‚¦‚ç‚ê‚é‚æ‚¤‚É‚µ‚Ä‚¢‚éB
+    /// è‰²ã®å¤‰ãˆæ–¹ã€‚è¨ˆæ¸¬ã®ãŸã‚ã€Inspectorã§åˆ‡ã‚Šæ›¿ãˆã‚‰ã‚Œã‚‹ã‚ˆã†ã«ã—ã¦ã„ã‚‹ã€‚
     public enum PenlightColorMode
     {
-        PropertyBlock,    // •û–@1: MaterialPropertyBlock‚ÅF‚¾‚¯ã‘‚«‚·‚éi‚±‚ê‚Ü‚Å‚Ì•û–@j
-        MaterialInstance  // •û–@2: 1–{‚²‚Æ‚Éƒ}ƒeƒŠƒAƒ‹‚ÌƒRƒs[‚ğ‚ÂiSRP Batcher‚ª“­‚­j
+        PropertyBlock,    // æ–¹æ³•1: MaterialPropertyBlockã§è‰²ã ã‘ä¸Šæ›¸ãã™ã‚‹ï¼ˆã“ã‚Œã¾ã§ã®æ–¹æ³•ï¼‰
+        MaterialInstance  // æ–¹æ³•2: 1æœ¬ã”ã¨ã«ãƒãƒ†ãƒªã‚¢ãƒ«ã®ã‚³ãƒ”ãƒ¼ã‚’æŒã¤ï¼ˆSRP BatcherãŒåƒãï¼‰
     }
 
-    /// ‹qÈ‚É•À‚×‚½ƒyƒ“ƒ‰ƒCƒg‚ğŠÇ—‚µAŠÏ‹q‚Ì“ü—Í‚É‰‚¶‚ÄF‚ğ•Ï‚¦‚éB
+    /// å®¢å¸­ã«ä¸¦ã¹ãŸãƒšãƒ³ãƒ©ã‚¤ãƒˆã‚’ç®¡ç†ã—ã€è¦³å®¢ã®å…¥åŠ›ã«å¿œã˜ã¦è‰²ã‚’å¤‰ãˆã‚‹ã€‚
     public sealed class PenlightField : MonoBehaviour
     {
-        [Header("“ü—ÍŒ³")]
+        [Header("å…¥åŠ›å…ƒ")]
         [SerializeField] private MonoBehaviour sourceBehaviour;
 
-        [Header("ƒyƒ“ƒ‰ƒCƒg‚Ì”z’u")]
+        [Header("ãƒšãƒ³ãƒ©ã‚¤ãƒˆã®é…ç½®")]
         [SerializeField] private GameObject penlightPrefab;
         [SerializeField, Min(1)] private int columns = 25;
         [SerializeField, Min(1)] private int rows = 20;
         [SerializeField, Min(0.1f)] private float spacing = 0.6f;
         [SerializeField] private float heightOffset = 0.25f;
 
-        [Header("F‚Ì•Ï‚¦•ûiŒv‘ª—pj")]
+        [Header("è‰²ã®å¤‰ãˆæ–¹ï¼ˆè¨ˆæ¸¬ç”¨ï¼‰")]
         [SerializeField] private PenlightColorMode colorMode = PenlightColorMode.PropertyBlock;
 
-        [Header("F")]
+        [Header("è‰²")]
         [SerializeField] private Color idleColor = new Color(0.15f, 0.15f, 0.15f, 1f);
         [SerializeField]
         private Color[] palette =
@@ -38,8 +38,8 @@ namespace LiveStage.Stage
 
         private IAudienceInputSource _source;
         private Renderer[] _renderers;
-        private Material[] _materials;        // MaterialInstance ƒ‚[ƒh‚Ì‚Æ‚«‚¾‚¯g‚¤
-        private MaterialPropertyBlock _block; // PropertyBlock ƒ‚[ƒh‚Ì‚Æ‚«‚¾‚¯g‚¤
+        private Material[] _materials;        // MaterialInstance ãƒ¢ãƒ¼ãƒ‰ã®ã¨ãã ã‘ä½¿ã†
+        private MaterialPropertyBlock _block; // PropertyBlock ãƒ¢ãƒ¼ãƒ‰ã®ã¨ãã ã‘ä½¿ã†
 
         private void Awake()
         {
@@ -47,7 +47,7 @@ namespace LiveStage.Stage
 
             if (_source == null || penlightPrefab == null || palette.Length == 0)
             {
-                Debug.LogError("PenlightField: Source Behaviour / Penlight Prefab / Palette ‚ğİ’è‚µ‚Ä‚­‚¾‚³‚¢", this);
+                Debug.LogError("PenlightField: Source Behaviour / Penlight Prefab / Palette ã‚’è¨­å®šã—ã¦ãã ã•ã„", this);
                 enabled = false;
                 return;
             }
@@ -61,8 +61,8 @@ namespace LiveStage.Stage
 
         private void OnDestroy()
         {
-            // šd—v: renderer.material ‚Åì‚Á‚½ƒRƒs[‚ÍA©“®‚Å‚ÍÁ‚¦‚È‚¢B
-            //   ©•ª‚Å Destroy ‚µ‚È‚¢‚ÆAƒƒ‚ƒŠ‚Éc‚è‘±‚¯‚éiƒƒ‚ƒŠƒŠ[ƒNjB
+            // â˜…é‡è¦: renderer.material ã§ä½œã£ãŸã‚³ãƒ”ãƒ¼ã¯ã€è‡ªå‹•ã§ã¯æ¶ˆãˆãªã„ã€‚
+            //   è‡ªåˆ†ã§ Destroy ã—ãªã„ã¨ã€ãƒ¡ãƒ¢ãƒªã«æ®‹ã‚Šç¶šã‘ã‚‹ï¼ˆãƒ¡ãƒ¢ãƒªãƒªãƒ¼ã‚¯ï¼‰ã€‚
             if (_materials == null) return;
             foreach (Material m in _materials)
             {
@@ -95,8 +95,8 @@ namespace LiveStage.Stage
 
                     if (colorMode == PenlightColorMode.MaterialInstance)
                     {
-                        // šd—v: .material ‚ğ“Ç‚Ş‚ÆA‚±‚Ì1–{ê—p‚Ìƒ}ƒeƒŠƒAƒ‹‚ÌƒRƒs[‚ªì‚ç‚ê‚éB
-                        //   URP‚ÌSRP Batcher‚ÍA“¯‚¶ƒVƒF[ƒ_[‚Ìƒ}ƒeƒŠƒAƒ‹‚ğ‚Ü‚Æ‚ß‚Ä•`‚¯‚éB
+                        // â˜…é‡è¦: .material ã‚’èª­ã‚€ã¨ã€ã“ã®1æœ¬å°‚ç”¨ã®ãƒãƒ†ãƒªã‚¢ãƒ«ã®ã‚³ãƒ”ãƒ¼ãŒä½œã‚‰ã‚Œã‚‹ã€‚
+                        //   URPã®SRP Batcherã¯ã€åŒã˜ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®ãƒãƒ†ãƒªã‚¢ãƒ«ã‚’ã¾ã¨ã‚ã¦æã‘ã‚‹ã€‚
                         _materials[index] = rend.material;
                     }
 
@@ -115,7 +115,7 @@ namespace LiveStage.Stage
                         SetColor(index, palette[e.Value % palette.Length]);
                         break;
                     }
-                    // CheeriŠ½ºjAClapi”èj‚ÍAŒã‚ÌƒXƒeƒbƒv‚ÅÀ‘•‚·‚é
+                    // Cheerï¼ˆæ­“å£°ï¼‰ã€Clapï¼ˆæ‹æ‰‹ï¼‰ã¯ã€å¾Œã®ã‚¹ãƒ†ãƒƒãƒ—ã§å®Ÿè£…ã™ã‚‹
             }
         }
 
@@ -123,13 +123,13 @@ namespace LiveStage.Stage
         {
             if (colorMode == PenlightColorMode.MaterialInstance)
             {
-                // •û–@2: ‚±‚Ì1–{ê—p‚Ìƒ}ƒeƒŠƒAƒ‹‚ÌF‚ğ’¼Ú•Ï‚¦‚é
+                // æ–¹æ³•2: ã“ã®1æœ¬å°‚ç”¨ã®ãƒãƒ†ãƒªã‚¢ãƒ«ã®è‰²ã‚’ç›´æ¥å¤‰ãˆã‚‹
                 _materials[index].SetColor(BaseColorId, color);
             }
             else
             {
-                // •û–@1: ‹¤—Lƒ}ƒeƒŠƒAƒ‹‚Ì‚Ü‚ÜA•`‰æ‚²‚Æ‚ÉF‚ğã‘‚«‚·‚éB
-                //   ‚½‚¾‚µSRP Batcher‚Ì‘ÎÛ‚©‚çŠO‚ê‚éB
+                // æ–¹æ³•1: å…±æœ‰ãƒãƒ†ãƒªã‚¢ãƒ«ã®ã¾ã¾ã€æç”»ã”ã¨ã«è‰²ã‚’ä¸Šæ›¸ãã™ã‚‹ã€‚
+                //   ãŸã ã—SRP Batcherã®å¯¾è±¡ã‹ã‚‰å¤–ã‚Œã‚‹ã€‚
                 _block.SetColor(BaseColorId, color);
                 _renderers[index].SetPropertyBlock(_block);
             }

@@ -1,14 +1,14 @@
-namespace LiveStage.Audience
+ï»¿namespace LiveStage.Audience
 {
-    /// ŠÏ‹q1l•ª‚Ì“ü—Íƒf[ƒ^B
-    /// šd—v: class‚Å‚Í‚È‚­readonly struct‚É‚µ‚Ä‚¢‚éB
-    ///   ‘å—Ê‚Ì“ü—Í‚ª—ˆ‚Ä‚àƒƒ‚ƒŠŠm•ÛiGC Allocj‚ª‹N‚«‚¸A
-    ///   ƒtƒŒ[ƒ€—‚¿‚ğ–h‚°‚éBƒpƒtƒH[ƒ}ƒ“ƒX–Ê‚ÌƒAƒs[ƒ‹ƒ|ƒCƒ“ƒgB
+    /// è¦³å®¢1äººåˆ†ã®å…¥åŠ›ãƒ‡ãƒ¼ã‚¿ã€‚
+    /// â˜…é‡è¦: classã§ã¯ãªãreadonly structã«ã—ã¦ã„ã‚‹ã€‚
+    ///   å¤§é‡ã®å…¥åŠ›ãŒæ¥ã¦ã‚‚ãƒ¡ãƒ¢ãƒªç¢ºä¿ï¼ˆGC Allocï¼‰ãŒèµ·ããšã€
+    ///   ãƒ•ãƒ¬ãƒ¼ãƒ è½ã¡ã‚’é˜²ã’ã‚‹ã€‚ãƒ‘ãƒ•ã‚©ãƒ¼ãƒãƒ³ã‚¹é¢ã®ã‚¢ãƒ”ãƒ¼ãƒ«ãƒã‚¤ãƒ³ãƒˆã€‚
     public readonly struct AudienceEvent
     {
-        public readonly AudienceEventType Type; // “ü—Í‚Ìí—Ş
-        public readonly int AudienceId;         // ’N‚Ì“ü—Í‚©i“½–¼IDj
-        public readonly int Value;              // F”Ô†‚È‚ÇAí—Ş‚²‚Æ‚Ì’l
+        public readonly AudienceEventType Type; // å…¥åŠ›ã®ç¨®é¡
+        public readonly int AudienceId;         // èª°ã®å…¥åŠ›ã‹ï¼ˆåŒ¿åIDï¼‰
+        public readonly int Value;              // è‰²ç•ªå·ãªã©ã€ç¨®é¡ã”ã¨ã®å€¤
 
         public AudienceEvent(AudienceEventType type, int audienceId, int value)
         {

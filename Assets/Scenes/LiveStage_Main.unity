@@ -1046,9 +1046,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1c98c4b6ee97f04fa889cbc81cf8ce0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LiveStage.Beat.AudioBeatClock
+  music: {fileID: 8300000, guid: aa2536bcb278b8746b746ad0c2836251, type: 3}
   bpm: 120
   firstBeatTime: 0
-  startDelay: 0.2
+  startDelay: 2
   latencyCompensation: 0
 --- !u!82 &691572898
 AudioSource:
@@ -1061,7 +1062,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: aa2536bcb278b8746b746ad0c2836251, type: 3}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 0.2
   m_Pitch: 1

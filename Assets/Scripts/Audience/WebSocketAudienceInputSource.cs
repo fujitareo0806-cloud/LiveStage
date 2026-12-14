@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Concurrent;
 using System.Net.WebSockets;
 using System.Threading;
@@ -7,30 +7,30 @@ using UnityEngine;
 
 namespace LiveStage.Audience
 {
-    /// WebSocketƒT[ƒo[‚©‚çAŠÏ‹q‚Ì“ü—Í‚ğó‚¯æ‚éB
-    /// IAudienceInputSource ‚ğÀ‘•‚µ‚Ä‚¢‚é‚Ì‚ÅA‹[—ŠÏ‹qiMockj‚Æ·‚µ‘Ö‚¦‚é‚¾‚¯‚Åg‚¦‚éB
+    /// WebSocketã‚µãƒ¼ãƒãƒ¼ã‹ã‚‰ã€è¦³å®¢ã®å…¥åŠ›ã‚’å—ã‘å–ã‚‹ã€‚
+    /// IAudienceInputSource ã‚’å®Ÿè£…ã—ã¦ã„ã‚‹ã®ã§ã€æ“¬ä¼¼è¦³å®¢ï¼ˆMockï¼‰ã¨å·®ã—æ›¿ãˆã‚‹ã ã‘ã§ä½¿ãˆã‚‹ã€‚
     public sealed class WebSocketAudienceInputSource : MonoBehaviour, IAudienceInputSource
     {
         [SerializeField] private string serverUrl = "ws://localhost:8080/?role=stage";
-        // 1ƒtƒŒ[ƒ€‚Åˆ—‚·‚é“ü—Í‚ÌãŒÀB‘å—Ê‚É—­‚Ü‚Á‚Ä‚àA1ƒtƒŒ[ƒ€‚ª’·ˆø‚©‚È‚¢‚æ‚¤‚É‚·‚é
+        // 1ãƒ•ãƒ¬ãƒ¼ãƒ ã§å‡¦ç†ã™ã‚‹å…¥åŠ›ã®ä¸Šé™ã€‚å¤§é‡ã«æºœã¾ã£ã¦ã‚‚ã€1ãƒ•ãƒ¬ãƒ¼ãƒ ãŒé•·å¼•ã‹ãªã„ã‚ˆã†ã«ã™ã‚‹
         [SerializeField, Min(1)] private int maxEventsPerFrame = 2000;
         [SerializeField, Min(0.5f)] private float reconnectDelaySeconds = 2f;
         [SerializeField] private bool showDebugLabel = true;
 
         public event Action<AudienceEvent> OnEventReceived;
 
-        // šd—v: ’ÊM‚ÍAUnity‚ÌƒƒCƒ“ƒXƒŒƒbƒh‚Æ‚Í•Ê‚ÌƒXƒŒƒbƒh‚Å“®‚­B
-        //   •ÊƒXƒŒƒbƒh‚©‚ç‚ÍAUnity‚Ì‹@”\iGameObject‚È‚Çj‚ğˆÀ‘S‚ÉG‚ê‚È‚¢B
-        //   ‚»‚±‚ÅAóM‚µ‚½“ü—Í‚ğ‚±‚ÌƒLƒ…[‚ÉÏ‚İAUpdateiƒƒCƒ“ƒXƒŒƒbƒhj‚Åæ‚èo‚µ‚Äg‚¤B
-        //   ConcurrentQueue ‚ÍA•¡”‚ÌƒXƒŒƒbƒh‚©‚çˆÀ‘S‚Éo‚µ“ü‚ê‚Å‚«‚éƒLƒ…[B
+        // â˜…é‡è¦: é€šä¿¡ã¯ã€Unityã®ãƒ¡ã‚¤ãƒ³ã‚¹ãƒ¬ãƒƒãƒ‰ã¨ã¯åˆ¥ã®ã‚¹ãƒ¬ãƒƒãƒ‰ã§å‹•ãã€‚
+        //   åˆ¥ã‚¹ãƒ¬ãƒƒãƒ‰ã‹ã‚‰ã¯ã€Unityã®æ©Ÿèƒ½ï¼ˆGameObjectãªã©ï¼‰ã‚’å®‰å…¨ã«è§¦ã‚Œãªã„ã€‚
+        //   ãã“ã§ã€å—ä¿¡ã—ãŸå…¥åŠ›ã‚’ã“ã®ã‚­ãƒ¥ãƒ¼ã«ç©ã¿ã€Updateï¼ˆãƒ¡ã‚¤ãƒ³ã‚¹ãƒ¬ãƒƒãƒ‰ï¼‰ã§å–ã‚Šå‡ºã—ã¦ä½¿ã†ã€‚
+        //   ConcurrentQueue ã¯ã€è¤‡æ•°ã®ã‚¹ãƒ¬ãƒƒãƒ‰ã‹ã‚‰å®‰å…¨ã«å‡ºã—å…¥ã‚Œã§ãã‚‹ã‚­ãƒ¥ãƒ¼ã€‚
         private readonly ConcurrentQueue<AudienceEvent> _queue = new ConcurrentQueue<AudienceEvent>();
 
         private CancellationTokenSource _cts;
-        private volatile bool _connected; // volatile: •ÊƒXƒŒƒbƒh‚Å‘‚«Š·‚¦‚ç‚ê‚Ä‚àA³‚µ‚­“Ç‚ß‚é
+        private volatile bool _connected; // volatile: åˆ¥ã‚¹ãƒ¬ãƒƒãƒ‰ã§æ›¸ãæ›ãˆã‚‰ã‚Œã¦ã‚‚ã€æ­£ã—ãèª­ã‚ã‚‹
 
         private void Awake()
         {
-            // ƒuƒ‰ƒEƒU‚È‚ÇA‚Ù‚©‚ÌƒEƒBƒ“ƒhƒE‚ğG‚Á‚Ä‚¢‚éŠÔ‚àAUnity‚ğ“®‚©‚µ‘±‚¯‚é
+            // ãƒ–ãƒ©ã‚¦ã‚¶ãªã©ã€ã»ã‹ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’è§¦ã£ã¦ã„ã‚‹é–“ã‚‚ã€Unityã‚’å‹•ã‹ã—ç¶šã‘ã‚‹
             Application.runInBackground = true;
         }
 
@@ -39,14 +39,14 @@ namespace LiveStage.Audience
 
         public void Connect()
         {
-            if (_cts != null) return; // ‚·‚Å‚ÉÚ‘±ˆ—’†
+            if (_cts != null) return; // ã™ã§ã«æ¥ç¶šå‡¦ç†ä¸­
 
             _cts = new CancellationTokenSource();
             CancellationToken token = _cts.Token;
 
-            // šd—v: Task.Run ‚ÅA•ÊƒXƒŒƒbƒh‚Å’ÊM‚ğn‚ß‚éB
-            //   Unity‚ÌƒƒCƒ“ƒXƒŒƒbƒh‚Ìİ’è‚ğˆø‚«Œp‚ª‚¸A’ÊM‚ªƒQ[ƒ€‚Ì•`‰æ‚ğ~‚ß‚È‚¢B
-            //   URL‚È‚Ç‚ÍA‚ ‚ç‚©‚¶‚ßƒRƒs[‚µ‚Ä“n‚·i•ÊƒXƒŒƒbƒh‚ÅInspector‚Ì’l‚ğ’¼Ú“Ç‚Ü‚È‚¢‚½‚ßjB
+            // â˜…é‡è¦: Task.Run ã§ã€åˆ¥ã‚¹ãƒ¬ãƒƒãƒ‰ã§é€šä¿¡ã‚’å§‹ã‚ã‚‹ã€‚
+            //   Unityã®ãƒ¡ã‚¤ãƒ³ã‚¹ãƒ¬ãƒƒãƒ‰ã®è¨­å®šã‚’å¼•ãç¶™ãŒãšã€é€šä¿¡ãŒã‚²ãƒ¼ãƒ ã®æç”»ã‚’æ­¢ã‚ãªã„ã€‚
+            //   URLãªã©ã¯ã€ã‚ã‚‰ã‹ã˜ã‚ã‚³ãƒ”ãƒ¼ã—ã¦æ¸¡ã™ï¼ˆåˆ¥ã‚¹ãƒ¬ãƒƒãƒ‰ã§Inspectorã®å€¤ã‚’ç›´æ¥èª­ã¾ãªã„ãŸã‚ï¼‰ã€‚
             string url = serverUrl;
             float retryDelay = reconnectDelaySeconds;
             Task.Run(() => RunAsync(url, retryDelay, token));
@@ -56,17 +56,17 @@ namespace LiveStage.Audience
         {
             if (_cts == null) return;
 
-            _cts.Cancel(); // ’ÊM‚Ìˆ—‚Éu‚â‚ß‚Äv‚Æ“`‚¦‚é
+            _cts.Cancel(); // é€šä¿¡ã®å‡¦ç†ã«ã€Œã‚„ã‚ã¦ã€ã¨ä¼ãˆã‚‹
             _cts = null;
             _connected = false;
 
-            // —­‚Ü‚Á‚Ä‚¢‚½“ü—Í‚ÍÌ‚Ä‚é
+            // æºœã¾ã£ã¦ã„ãŸå…¥åŠ›ã¯æ¨ã¦ã‚‹
             while (_queue.TryDequeue(out _)) { }
         }
 
         private void Update()
         {
-            // ƒƒCƒ“ƒXƒŒƒbƒh‚ÅAƒLƒ…[‚©‚çæ‚èo‚µ‚ÄA‰‰o‘¤‚Ö“n‚·
+            // ãƒ¡ã‚¤ãƒ³ã‚¹ãƒ¬ãƒƒãƒ‰ã§ã€ã‚­ãƒ¥ãƒ¼ã‹ã‚‰å–ã‚Šå‡ºã—ã¦ã€æ¼”å‡ºå´ã¸æ¸¡ã™
             int processed = 0;
             while (processed < maxEventsPerFrame && _queue.TryDequeue(out AudienceEvent e))
             {
@@ -75,10 +75,10 @@ namespace LiveStage.Audience
             }
         }
 
-        /// Ú‘±‚µ‚ÄAóM‚µ‘±‚¯‚éBØ‚ê‚½‚çA­‚µ‘Ò‚Á‚ÄÄÚ‘±‚·‚éBi•ÊƒXƒŒƒbƒh‚Å“®‚­j
+        /// æ¥ç¶šã—ã¦ã€å—ä¿¡ã—ç¶šã‘ã‚‹ã€‚åˆ‡ã‚ŒãŸã‚‰ã€å°‘ã—å¾…ã£ã¦å†æ¥ç¶šã™ã‚‹ã€‚ï¼ˆåˆ¥ã‚¹ãƒ¬ãƒƒãƒ‰ã§å‹•ãï¼‰
         private async Task RunAsync(string url, float retryDelay, CancellationToken token)
         {
-            byte[] buffer = new byte[256]; // óM—p‚Ì“ü‚ê•¨Bg‚¢‰ñ‚·
+            byte[] buffer = new byte[256]; // å—ä¿¡ç”¨ã®å…¥ã‚Œç‰©ã€‚ä½¿ã„å›ã™
             bool loggedFailure = false;
 
             while (!token.IsCancellationRequested)
@@ -98,7 +98,7 @@ namespace LiveStage.Audience
 
                             if (result.MessageType == WebSocketMessageType.Close) break;
 
-                            // 1Œ‚ÌƒƒbƒZ[ƒW‚ªAƒoƒbƒtƒ@‚Éû‚Ü‚Á‚½ê‡‚¾‚¯ˆ—‚·‚é
+                            // 1ä»¶ã®ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãŒã€ãƒãƒƒãƒ•ã‚¡ã«åã¾ã£ãŸå ´åˆã ã‘å‡¦ç†ã™ã‚‹
                             if (result.MessageType == WebSocketMessageType.Text
                                 && result.EndOfMessage
                                 && TryParse(buffer, result.Count, out AudienceEvent e))
@@ -109,11 +109,11 @@ namespace LiveStage.Audience
                     }
                     catch (Exception ex)
                     {
-                        // I—¹‚Ì‚½‚ß‚Ì’†’f‚È‚çA³í‚È‚Ì‚Å‰½‚ào‚³‚È‚¢B
-                        // Ú‘±‚Å‚«‚È‚¢‚Æ‚«‚ÌƒƒbƒZ[ƒW‚ÍA1‰ñ‚¾‚¯o‚·iConsole‚ª–„‚Ü‚ç‚È‚¢‚æ‚¤‚ÉjB
+                        // çµ‚äº†ã®ãŸã‚ã®ä¸­æ–­ãªã‚‰ã€æ­£å¸¸ãªã®ã§ä½•ã‚‚å‡ºã•ãªã„ã€‚
+                        // æ¥ç¶šã§ããªã„ã¨ãã®ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã¯ã€1å›ã ã‘å‡ºã™ï¼ˆConsoleãŒåŸ‹ã¾ã‚‰ãªã„ã‚ˆã†ã«ï¼‰ã€‚
                         if (!token.IsCancellationRequested && !loggedFailure)
                         {
-                            Debug.LogWarning($"WebSocket: Ú‘±‚Å‚«‚Ü‚¹‚ñBƒT[ƒo[‚Í‹N“®‚µ‚Ä‚¢‚Ü‚·‚©H ({ex.Message})");
+                            Debug.LogWarning($"WebSocket: æ¥ç¶šã§ãã¾ã›ã‚“ã€‚ã‚µãƒ¼ãƒãƒ¼ã¯èµ·å‹•ã—ã¦ã„ã¾ã™ã‹ï¼Ÿ ({ex.Message})");
                             loggedFailure = true;
                         }
                     }
@@ -125,15 +125,15 @@ namespace LiveStage.Audience
 
                 if (token.IsCancellationRequested) break;
 
-                // Ø‚ê‚½‚çA­‚µ‘Ò‚Á‚Ä‚©‚çÄÚ‘±‚·‚é
+                // åˆ‡ã‚ŒãŸã‚‰ã€å°‘ã—å¾…ã£ã¦ã‹ã‚‰å†æ¥ç¶šã™ã‚‹
                 try { await Task.Delay(TimeSpan.FromSeconds(retryDelay), token); }
                 catch (OperationCanceledException) { }
             }
         }
 
-        /// "1 350 0" ‚Ì‚æ‚¤‚È•¶š—ñiƒoƒCƒg—ñj‚ğAAudienceEvent ‚É•ÏŠ·‚·‚éB
-        /// šd—v: string ‚É•ÏŠ·‚¹‚¸AƒoƒCƒg—ñ‚ğ’¼Ú“Ç‚ŞBóM‚Ì‚½‚Ñ‚É•¶š—ñ‚ªì‚ç‚ê‚ÄA
-        ///   GC Alloc ‚ª‘‚¦‚é‚Ì‚ğ”ğ‚¯‚é‚½‚ßB
+        /// "1 350 0" ã®ã‚ˆã†ãªæ–‡å­—åˆ—ï¼ˆãƒã‚¤ãƒˆåˆ—ï¼‰ã‚’ã€AudienceEvent ã«å¤‰æ›ã™ã‚‹ã€‚
+        /// â˜…é‡è¦: string ã«å¤‰æ›ã›ãšã€ãƒã‚¤ãƒˆåˆ—ã‚’ç›´æ¥èª­ã‚€ã€‚å—ä¿¡ã®ãŸã³ã«æ–‡å­—åˆ—ãŒä½œã‚‰ã‚Œã¦ã€
+        ///   GC Alloc ãŒå¢—ãˆã‚‹ã®ã‚’é¿ã‘ã‚‹ãŸã‚ã€‚
         private static bool TryParse(byte[] buffer, int count, out AudienceEvent e)
         {
             e = default;
@@ -143,19 +143,19 @@ namespace LiveStage.Audience
             if (!ReadInt(buffer, count, ref index, out int id)) return false;
             if (!ReadInt(buffer, count, ref index, out int value)) return false;
 
-            // ‘z’èŠO‚Ìí—Ş‚ÍÌ‚Ä‚é
+            // æƒ³å®šå¤–ã®ç¨®é¡ã¯æ¨ã¦ã‚‹
             if (type < 0 || type > (int)AudienceEventType.Clap) return false;
 
             e = new AudienceEvent((AudienceEventType)type, id, value);
             return true;
         }
 
-        /// ‹ó”’‚Å‹æØ‚ç‚ê‚½”š‚ğA1‚Â“Ç‚ŞBindex ‚ğA“Ç‚ñ‚¾•ª‚¾‚¯i‚ß‚éB
+        /// ç©ºç™½ã§åŒºåˆ‡ã‚‰ã‚ŒãŸæ•°å­—ã‚’ã€1ã¤èª­ã‚€ã€‚index ã‚’ã€èª­ã‚“ã åˆ†ã ã‘é€²ã‚ã‚‹ã€‚
         private static bool ReadInt(byte[] buffer, int count, ref int index, out int result)
         {
             result = 0;
 
-            // ‹æØ‚è‚Ì‹ó”’‚ğ“Ç‚İ”ò‚Î‚·
+            // åŒºåˆ‡ã‚Šã®ç©ºç™½ã‚’èª­ã¿é£›ã°ã™
             while (index < count && buffer[index] == (byte)' ') index++;
 
             int start = index;
@@ -163,13 +163,13 @@ namespace LiveStage.Audience
             {
                 result = result * 10 + (buffer[index] - (byte)'0');
                 index++;
-                if (result > 100_000_000) return false; // ‘å‚«‚·‚¬‚é”‚ÍA•s³‚È“ü—Í‚Æ‚µ‚ÄÌ‚Ä‚é
+                if (result > 100_000_000) return false; // å¤§ãã™ãã‚‹æ•°ã¯ã€ä¸æ­£ãªå…¥åŠ›ã¨ã—ã¦æ¨ã¦ã‚‹
             }
 
-            return index > start; // ”š‚ª1•¶šˆÈã‚ ‚ê‚Î¬Œ÷
+            return index > start; // æ•°å­—ãŒ1æ–‡å­—ä»¥ä¸Šã‚ã‚Œã°æˆåŠŸ
         }
 
-        // ’ÊMó‘Ô‚ğA‰æ–Ê‚Ì¶ã‚Éo‚·BŠm”F—pB
+        // é€šä¿¡çŠ¶æ…‹ã‚’ã€ç”»é¢ã®å·¦ä¸Šã«å‡ºã™ã€‚ç¢ºèªç”¨ã€‚
         private void OnGUI()
         {
             if (!showDebugLabel) return;

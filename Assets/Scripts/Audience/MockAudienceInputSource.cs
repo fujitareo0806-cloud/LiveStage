@@ -1,32 +1,32 @@
-using System;
+ï»¿using System;
 using UnityEngine;
 
 namespace LiveStage.Audience
 {
-    /// ‹[—ŠÏ‹qB’ÊM‚È‚µ‚ÅŠÏ‹q‚Ì“ü—Í‚ğ©“®¶¬‚·‚éB
-    /// šd—v: IAudienceInputSource ‚ğÀ‘•‚µ‚Ä‚¢‚é‚Ì‚ÅA
-    ///   Œã‚ÅWebSocket”Å‚É·‚µ‘Ö‚¦‚Ä‚à‰‰o‘¤‚Í•ÏX•s—vB
+    /// æ“¬ä¼¼è¦³å®¢ã€‚é€šä¿¡ãªã—ã§è¦³å®¢ã®å…¥åŠ›ã‚’è‡ªå‹•ç”Ÿæˆã™ã‚‹ã€‚
+    /// â˜…é‡è¦: IAudienceInputSource ã‚’å®Ÿè£…ã—ã¦ã„ã‚‹ã®ã§ã€
+    ///   å¾Œã§WebSocketç‰ˆã«å·®ã—æ›¿ãˆã¦ã‚‚æ¼”å‡ºå´ã¯å¤‰æ›´ä¸è¦ã€‚
     public sealed class MockAudienceInputSource : MonoBehaviour, IAudienceInputSource
     {
-        [Header("ŠÏ‹q”‚Æ“ü—Í•p“x")]
-        [SerializeField, Min(1)] private int audienceCount = 520;         // ‹[—ŠÏ‹q‚Ìl”iƒyƒ“ƒ‰ƒCƒg‚Ì–{”‚É‡‚í‚¹‚éj
-        [SerializeField, Min(0.1f)] private float eventsPerSecond = 50f;  // 1•b‚ ‚½‚è‚Ì“ü—Í”
-        [SerializeField, Min(1)] private int colorCount = 6;              // ƒyƒ“ƒ‰ƒCƒg‚ÌF”
+        [Header("è¦³å®¢æ•°ã¨å…¥åŠ›é »åº¦")]
+        [SerializeField, Min(1)] private int audienceCount = 520;         // æ“¬ä¼¼è¦³å®¢ã®äººæ•°ï¼ˆãƒšãƒ³ãƒ©ã‚¤ãƒˆã®æœ¬æ•°ã«åˆã‚ã›ã‚‹ï¼‰
+        [SerializeField, Min(0.1f)] private float eventsPerSecond = 50f;  // 1ç§’ã‚ãŸã‚Šã®å…¥åŠ›æ•°
+        [SerializeField, Min(1)] private int colorCount = 6;              // ãƒšãƒ³ãƒ©ã‚¤ãƒˆã®è‰²æ•°
 
-        [Header("“ü—Í‚Ì“à–ó")]
-        // “ü—Í‚Ì‚¤‚¿AŠ½º‚ÌŠ„‡Bc‚è‚ÍAƒyƒ“ƒ‰ƒCƒg‚ÌF‚Ì•ÏXB
-        // –{•¨‚Ìƒtƒ@ƒ“‚Æ¬‚º‚é‚Æ‚«‚ÍA¬‚³‚­‚·‚éi0.03‚È‚ÇjB
+        [Header("å…¥åŠ›ã®å†…è¨³")]
+        // å…¥åŠ›ã®ã†ã¡ã€æ­“å£°ã®å‰²åˆã€‚æ®‹ã‚Šã¯ã€ãƒšãƒ³ãƒ©ã‚¤ãƒˆã®è‰²ã®å¤‰æ›´ã€‚
+        // æœ¬ç‰©ã®ãƒ•ã‚¡ãƒ³ã¨æ··ãœã‚‹ã¨ãã¯ã€å°ã•ãã™ã‚‹ï¼ˆ0.03ãªã©ï¼‰ã€‚
         [SerializeField, Range(0f, 1f)] private float cheerRatio = 0.2f;
 
-        [Header("–{•¨‚Ìƒtƒ@ƒ“ê—p‚ÌÈi‹[—ŠÏ‹q‚ÍA‚±‚ÌÈ‚ğ“®‚©‚³‚È‚¢j")]
-        // ƒT[ƒo[iserver.jsj‚Ì FAN_SEAT_START / FAN_SEAT_COUNT ‚Æ“¯‚¶”š‚É‚·‚é
+        [Header("æœ¬ç‰©ã®ãƒ•ã‚¡ãƒ³å°‚ç”¨ã®å¸­ï¼ˆæ“¬ä¼¼è¦³å®¢ã¯ã€ã“ã®å¸­ã‚’å‹•ã‹ã•ãªã„ï¼‰")]
+        // ã‚µãƒ¼ãƒãƒ¼ï¼ˆserver.jsï¼‰ã® FAN_SEAT_START / FAN_SEAT_COUNT ã¨åŒã˜æ•°å­—ã«ã™ã‚‹
         [SerializeField, Min(0)] private int reservedSeatStart = 344;
         [SerializeField, Min(0)] private int reservedSeatCount = 12;
 
         public event Action<AudienceEvent> OnEventReceived;
 
         private bool _connected;
-        private float _accumulator; // ’[”‚ğŸƒtƒŒ[ƒ€‚É‚¿‰z‚·‚½‚ß‚ÌÏZ’l
+        private float _accumulator; // ç«¯æ•°ã‚’æ¬¡ãƒ•ãƒ¬ãƒ¼ãƒ ã«æŒã¡è¶Šã™ãŸã‚ã®ç©ç®—å€¤
 
         public void Connect() => _connected = true;
         public void Disconnect() => _connected = false;
@@ -38,8 +38,8 @@ namespace LiveStage.Audience
         {
             if (!_connected) return;
 
-            // deltaTime‚ğÏZ‚µ‚ÄA¡ƒtƒŒ[ƒ€‚Åo‚·Œ”‚ğŒˆ‚ß‚éB
-            // ƒtƒŒ[ƒ€ƒŒ[ƒg‚ÉˆË‘¶‚µ‚È‚¢“ü—Í•p“x‚É‚È‚éB
+            // deltaTimeã‚’ç©ç®—ã—ã¦ã€ä»Šãƒ•ãƒ¬ãƒ¼ãƒ ã§å‡ºã™ä»¶æ•°ã‚’æ±ºã‚ã‚‹ã€‚
+            // ãƒ•ãƒ¬ãƒ¼ãƒ ãƒ¬ãƒ¼ãƒˆã«ä¾å­˜ã—ãªã„å…¥åŠ›é »åº¦ã«ãªã‚‹ã€‚
             _accumulator += eventsPerSecond * Time.deltaTime;
             int count = (int)_accumulator;
             _accumulator -= count;
@@ -48,10 +48,10 @@ namespace LiveStage.Audience
             {
                 int id = UnityEngine.Random.Range(0, audienceCount);
 
-                // š¡‰ñ‚Ì’Ç‰Á: –{•¨‚Ìƒtƒ@ƒ“ê—p‚ÌÈ‚ÍA‹[—ŠÏ‹q‚ªã‘‚«‚µ‚È‚¢‚æ‚¤‚É”ò‚Î‚·
+                // â˜…ä»Šå›ã®è¿½åŠ : æœ¬ç‰©ã®ãƒ•ã‚¡ãƒ³å°‚ç”¨ã®å¸­ã¯ã€æ“¬ä¼¼è¦³å®¢ãŒä¸Šæ›¸ãã—ãªã„ã‚ˆã†ã«é£›ã°ã™
                 if (id >= reservedSeatStart && id < reservedSeatStart + reservedSeatCount) continue;
 
-                // cheerRatio ‚ÌŠm—¦‚ÅŠ½ºA‚»‚êˆÈŠO‚Íƒyƒ“ƒ‰ƒCƒg‚ÌF‚Ì•ÏX
+                // cheerRatio ã®ç¢ºç‡ã§æ­“å£°ã€ãã‚Œä»¥å¤–ã¯ãƒšãƒ³ãƒ©ã‚¤ãƒˆã®è‰²ã®å¤‰æ›´
                 AudienceEvent e = UnityEngine.Random.value >= cheerRatio
                     ? new AudienceEvent(AudienceEventType.PenlightColor, id,
                                         UnityEngine.Random.Range(0, colorCount))

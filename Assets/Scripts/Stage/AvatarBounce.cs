@@ -1,18 +1,18 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using LiveStage.Audience;
 using LiveStage.Beat;
 
 namespace LiveStage.Stage
 {
-    /// ƒAƒoƒ^[‚ğA”‚É‡‚í‚¹‚Ä’µ‚Ë‚³‚¹‚éB·‚èã‚ª‚è“x‚ª‚‚¢‚Ù‚ÇA‚‚­’µ‚Ë‚éB
+    /// ã‚¢ãƒã‚¿ãƒ¼ã‚’ã€æ‹ã«åˆã‚ã›ã¦è·³ã­ã•ã›ã‚‹ã€‚ç››ã‚Šä¸ŠãŒã‚Šåº¦ãŒé«˜ã„ã»ã©ã€é«˜ãè·³ã­ã‚‹ã€‚
     public sealed class AvatarBounce : MonoBehaviour
     {
         [SerializeField] private MonoBehaviour beatSourceBehaviour;
         [SerializeField] private MonoBehaviour excitementSourceBehaviour;
 
-        [Header("’µ‚Ë‚é‚‚³iƒ[ƒgƒ‹j")]
-        [SerializeField, Min(0f)] private float heightAtRest = 0.08f; // Ã‚©‚È‚Æ‚«
-        [SerializeField, Min(0f)] private float heightAtPeak = 0.5f;  // Å‚’ª‚Ì‚Æ‚«
+        [Header("è·³ã­ã‚‹é«˜ã•ï¼ˆãƒ¡ãƒ¼ãƒˆãƒ«ï¼‰")]
+        [SerializeField, Min(0f)] private float heightAtRest = 0.08f; // é™ã‹ãªã¨ã
+        [SerializeField, Min(0f)] private float heightAtPeak = 0.5f;  // æœ€é«˜æ½®ã®ã¨ã
 
         private IBeatSource _beat;
         private IExcitementSource _excitement;
@@ -25,7 +25,7 @@ namespace LiveStage.Stage
 
             if (_beat == null || _excitement == null)
             {
-                Debug.LogError("AvatarBounce: Beat Source Behaviour ‚Æ Excitement Source Behaviour ‚ğİ’è‚µ‚Ä‚­‚¾‚³‚¢", this);
+                Debug.LogError("AvatarBounce: Beat Source Behaviour ã¨ Excitement Source Behaviour ã‚’è¨­å®šã—ã¦ãã ã•ã„", this);
                 enabled = false;
                 return;
             }
@@ -35,7 +35,7 @@ namespace LiveStage.Stage
 
         private void Update()
         {
-            // ·‚èã‚ª‚è“x‚©‚çA¡‚Ì’µ‚Ë‚é‚‚³‚ğŒˆ‚ß‚é
+            // ç››ã‚Šä¸ŠãŒã‚Šåº¦ã‹ã‚‰ã€ä»Šã®è·³ã­ã‚‹é«˜ã•ã‚’æ±ºã‚ã‚‹
             float height = Mathf.Lerp(heightAtRest, heightAtPeak, _excitement.Excitement);
 
             float hop = Mathf.Sin(_beat.BeatPhase * Mathf.PI);

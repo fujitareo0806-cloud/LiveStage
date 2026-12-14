@@ -1,12 +1,12 @@
-namespace LiveStage.Audience
+﻿namespace LiveStage.Audience
 {
-    /// �ϋq�̓��͂̎�ށB
-    /// enum = �u���܂����I�����̈ꗗ�v��\���^�B
-    /// �����ł͂Ȃ����O�ň�����̂ŁA�R�[�h���ǂ݂₷���Ȃ�B
+    /// 観客の入力の種類。
+    /// enum = 「決まった選択肢の一覧」を表す型。
+    /// 数字ではなく名前で扱えるので、コードが読みやすくなる。
     public enum AudienceEventType : byte
     {
-        PenlightColor, // �y�����C�g�̐F�ύX
-        Cheer,         // �����E���A�N�V����
-        Clap           // ����
+        PenlightColor, // ペンライトの色変更
+        Cheer,         // 歓声・リアクション
+        Clap           // 拍手
     }
 }

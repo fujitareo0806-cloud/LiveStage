@@ -4,9 +4,9 @@ Shader "LiveStage/LightBeam"
     {
         _Color ("Color", Color) = (1, 1, 1, 1)
         _Intensity ("Intensity", Float) = 1
-        _EdgeFade ("Edge Fade Power", Float) = 2      // ‘å‚«‚¢‚Ù‚ÇA‰‚ª‘‚­Á‚¦‚é
-        _LengthFade ("Length Fade Power", Float) = 1.5 // ‘å‚«‚¢‚Ù‚ÇAæ’[‚ª‘‚­Á‚¦‚é
-        _NearFade ("Near Fade Distance", Float) = 3    // ƒJƒƒ‰‚É‹ß‚¢‚Ù‚Ç“§–¾‚É‚·‚é‹——£
+        _EdgeFade ("Edge Fade Power", Float) = 2      // å¤§ãã„ã»ã©ã€ç¸ãŒæ—©ãæ¶ˆãˆã‚‹
+        _LengthFade ("Length Fade Power", Float) = 1.5 // å¤§ãã„ã»ã©ã€å…ˆç«¯ãŒæ—©ãæ¶ˆãˆã‚‹
+        _NearFade ("Near Fade Distance", Float) = 3    // ã‚«ãƒ¡ãƒ©ã«è¿‘ã„ã»ã©é€æ˜ã«ã™ã‚‹è·é›¢
     }
 
     SubShader
@@ -18,11 +18,11 @@ Shader "LiveStage/LightBeam"
             Name "Beam"
             Tags { "LightMode"="UniversalForward" }
 
-            // šd—v: ‰ÁZ‡¬B”wŒi‚ÌF‚ÉAƒr[ƒ€‚ÌŒõ‚ğu‘«‚·vB
-            //   d‚È‚Á‚½•”•ª‚Ù‚Ç–¾‚é‚­‚È‚èAŒõ‚Ì‹Ø‚ç‚µ‚¢Œ©‚½–Ú‚É‚È‚éB
+            // â˜…é‡è¦: åŠ ç®—åˆæˆã€‚èƒŒæ™¯ã®è‰²ã«ã€ãƒ“ãƒ¼ãƒ ã®å…‰ã‚’ã€Œè¶³ã™ã€ã€‚
+            //   é‡ãªã£ãŸéƒ¨åˆ†ã»ã©æ˜ã‚‹ããªã‚Šã€å…‰ã®ç­‹ã‚‰ã—ã„è¦‹ãŸç›®ã«ãªã‚‹ã€‚
             Blend One One
-            ZWrite Off // “§–¾‚È‚à‚Ì‚ÍA[“x‚ğ‘‚«‚Ü‚È‚¢
-            Cull Off   // ‰~‚·‚¢‚ÌŠO‘¤‚à“à‘¤‚à•`‚­
+            ZWrite Off // é€æ˜ãªã‚‚ã®ã¯ã€æ·±åº¦ã‚’æ›¸ãè¾¼ã¾ãªã„
+            Cull Off   // å††ã™ã„ã®å¤–å´ã‚‚å†…å´ã‚‚æã
 
             HLSLPROGRAM
             #pragma vertex vert
@@ -49,8 +49,8 @@ Shader "LiveStage/LightBeam"
             {
                 float4 positionCS : SV_POSITION;
                 float3 normalWS   : TEXCOORD0;
-                float3 viewDirWS  : TEXCOORD1; // –Ê‚©‚çƒJƒƒ‰‚Ö‚ÌŒü‚«i’·‚³‚Í‹——£j
-                float  along      : TEXCOORD2; // 0 = ŒõŒ¹‘¤A1 = æ’[
+                float3 viewDirWS  : TEXCOORD1; // é¢ã‹ã‚‰ã‚«ãƒ¡ãƒ©ã¸ã®å‘ãï¼ˆé•·ã•ã¯è·é›¢ï¼‰
+                float  along      : TEXCOORD2; // 0 = å…‰æºå´ã€1 = å…ˆç«¯
             };
 
             Varyings vert(Attributes input)
@@ -69,15 +69,15 @@ Shader "LiveStage/LightBeam"
                 float3 normal = normalize(input.normalWS);
                 float3 viewDir = normalize(input.viewDirWS);
 
-                // š’†S‚Ù‚Ç–¾‚é‚­A‰‚Í“§–¾‚É‚·‚éB
-                //   –Ê‚ÌŒü‚«‚ÆƒJƒƒ‰‚ÌŒü‚«‚ªˆê’v‚·‚é‚Ù‚Çi^³–Ê‚©‚çŒ©‚Ä‚¢‚é‚Ù‚Çj1‚É‹ß‚Ã‚­B
-                //   abs() ‚ğg‚¤‚Ì‚ÅA‰~‚·‚¢‚Ì“à‘¤‚©‚çŒ©‚Ä‚à“¯‚¶‚æ‚¤‚É“­‚­B
+                // â˜…ä¸­å¿ƒã»ã©æ˜ã‚‹ãã€ç¸ã¯é€æ˜ã«ã™ã‚‹ã€‚
+                //   é¢ã®å‘ãã¨ã‚«ãƒ¡ãƒ©ã®å‘ããŒä¸€è‡´ã™ã‚‹ã»ã©ï¼ˆçœŸæ­£é¢ã‹ã‚‰è¦‹ã¦ã„ã‚‹ã»ã©ï¼‰1ã«è¿‘ã¥ãã€‚
+                //   abs() ã‚’ä½¿ã†ã®ã§ã€å††ã™ã„ã®å†…å´ã‹ã‚‰è¦‹ã¦ã‚‚åŒã˜ã‚ˆã†ã«åƒãã€‚
                 float edge = pow(saturate(abs(dot(normal, viewDir))), _EdgeFade);
 
-                // ŒõŒ¹‘¤‚Í–¾‚é‚­Aæ’[‚ÉŒü‚©‚Á‚ÄÁ‚¦‚Ä‚¢‚­
+                // å…‰æºå´ã¯æ˜ã‚‹ãã€å…ˆç«¯ã«å‘ã‹ã£ã¦æ¶ˆãˆã¦ã„ã
                 float lengthFade = pow(saturate(1.0 - input.along), _LengthFade);
 
-                // ƒJƒƒ‰‚É‹ß‚·‚¬‚é•”•ª‚Í“§–¾‚É‚·‚éi‰æ–Ê‚¢‚Á‚Ï‚¢‚ÉŒõ‚ªL‚ª‚é‚Ì‚ğ–h‚®j
+                // ã‚«ãƒ¡ãƒ©ã«è¿‘ã™ãã‚‹éƒ¨åˆ†ã¯é€æ˜ã«ã™ã‚‹ï¼ˆç”»é¢ã„ã£ã±ã„ã«å…‰ãŒåºƒãŒã‚‹ã®ã‚’é˜²ãï¼‰
                 float nearFade = saturate(length(input.viewDirWS) / _NearFade);
 
                 float brightness = edge * lengthFade * nearFade * _Intensity;

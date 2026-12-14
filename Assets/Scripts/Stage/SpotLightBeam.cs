@@ -1,20 +1,20 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.Rendering;
 
 namespace LiveStage.Stage
 {
-    /// ƒXƒ|ƒbƒgƒ‰ƒCƒg‚ÉAŒõ‚Ì‹Øiƒr[ƒ€j‚ğ‘«‚·B
-    /// ”‚Å–¾‚é‚­‚È‚Á‚½‚Æ‚«‚¾‚¯Œ©‚¦A•’i‚ÍÁ‚¦‚Ä‚¢‚éB
+    /// ã‚¹ãƒãƒƒãƒˆãƒ©ã‚¤ãƒˆã«ã€å…‰ã®ç­‹ï¼ˆãƒ“ãƒ¼ãƒ ï¼‰ã‚’è¶³ã™ã€‚
+    /// æ‹ã§æ˜ã‚‹ããªã£ãŸã¨ãã ã‘è¦‹ãˆã€æ™®æ®µã¯æ¶ˆãˆã¦ã„ã‚‹ã€‚
     [RequireComponent(typeof(Light))]
     public sealed class SpotLightBeam : MonoBehaviour
     {
         [SerializeField] private Shader beamShader; // LightBeam.shader
 
-        [Header("Œ©‚½–Ú")]
-        // ”‚ÅŒõ‚Á‚½‚Æ‚«‚ÌAƒr[ƒ€‚Ì–¾‚é‚³
+        [Header("è¦‹ãŸç›®")]
+        // æ‹ã§å…‰ã£ãŸã¨ãã®ã€ãƒ“ãƒ¼ãƒ ã®æ˜ã‚‹ã•
         [SerializeField, Min(0f)] private float brightness = 1.5f;
-        // •’iiŒõ‚Á‚Ä‚¢‚È‚¢‚Æ‚«j‚Ì–¾‚é‚³B0‚È‚çŠ®‘S‚ÉŒ©‚¦‚È‚¢B
-        // ­‚µ‚¾‚¯c‚µ‚½‚¢‚Æ‚«‚ÍA0.1 ‚È‚Ç‚É‚·‚éB
+        // æ™®æ®µï¼ˆå…‰ã£ã¦ã„ãªã„ã¨ãï¼‰ã®æ˜ã‚‹ã•ã€‚0ãªã‚‰å®Œå…¨ã«è¦‹ãˆãªã„ã€‚
+        // å°‘ã—ã ã‘æ®‹ã—ãŸã„ã¨ãã¯ã€0.1 ãªã©ã«ã™ã‚‹ã€‚
         [SerializeField, Range(0f, 1f)] private float restBrightness = 0f;
         [SerializeField, Min(0.1f)] private float edgePower = 2f;
         [SerializeField, Min(0.1f)] private float lengthPower = 1.5f;
@@ -31,7 +31,7 @@ namespace LiveStage.Stage
         private Material _material;
         private Mesh _mesh;
         private MeshRenderer _beamRenderer;
-        private float _referenceIntensity; // Å‰‚Ìƒ‰ƒCƒg‚Ì–¾‚é‚³i‚±‚ê‚ğŠî€‚É‚·‚éj
+        private float _referenceIntensity; // æœ€åˆã®ãƒ©ã‚¤ãƒˆã®æ˜ã‚‹ã•ï¼ˆã“ã‚Œã‚’åŸºæº–ã«ã™ã‚‹ï¼‰
 
         private void Awake()
         {
@@ -39,7 +39,7 @@ namespace LiveStage.Stage
 
             if (beamShader == null)
             {
-                Debug.LogError("SpotLightBeam: Beam Shader ‚É LightBeam ‚ğİ’è‚µ‚Ä‚­‚¾‚³‚¢", this);
+                Debug.LogError("SpotLightBeam: Beam Shader ã« LightBeam ã‚’è¨­å®šã—ã¦ãã ã•ã„", this);
                 enabled = false;
                 return;
             }
@@ -58,21 +58,21 @@ namespace LiveStage.Stage
             _beamRenderer.receiveShadows = false;
         }
 
-        // LateUpdate: ‚·‚×‚Ä‚ÌUpdate‚ªI‚í‚Á‚½‚ ‚Æ‚ÉŒÄ‚Î‚ê‚éB
-        // BeatLightPulse ‚ª Update ‚Åƒ‰ƒCƒg‚Ì–¾‚é‚³‚ğ•Ï‚¦‚½‚ ‚Æ‚Ì’l‚ğA“Ç‚Ş‚½‚ß‚Ég‚¤B
+        // LateUpdate: ã™ã¹ã¦ã®UpdateãŒçµ‚ã‚ã£ãŸã‚ã¨ã«å‘¼ã°ã‚Œã‚‹ã€‚
+        // BeatLightPulse ãŒ Update ã§ãƒ©ã‚¤ãƒˆã®æ˜ã‚‹ã•ã‚’å¤‰ãˆãŸã‚ã¨ã®å€¤ã‚’ã€èª­ã‚€ãŸã‚ã«ä½¿ã†ã€‚
         private void LateUpdate()
         {
-            // Šî€‚Ì–¾‚é‚³‚É‘Î‚·‚é”{—¦B•’i‚Í1‚ÅA”‚ÅŒõ‚é‚Æ1‚æ‚è‘å‚«‚­‚È‚éB
+            // åŸºæº–ã®æ˜ã‚‹ã•ã«å¯¾ã™ã‚‹å€ç‡ã€‚æ™®æ®µã¯1ã§ã€æ‹ã§å…‰ã‚‹ã¨1ã‚ˆã‚Šå¤§ãããªã‚‹ã€‚
             float ratio = _light.intensity / _referenceIntensity;
 
-            // š‚±‚±‚ª¡‰ñ‚Ì•ÏX‚Ì’†S: ”{—¦‚©‚ç1‚ğˆø‚¢‚ÄAu”‚Åãæ‚¹‚³‚ê‚½•ªv‚¾‚¯‚ğæ‚èo‚·B
-            //   •’i‚Í 1 - 1 = 0 ‚È‚Ì‚ÅAƒr[ƒ€‚ÍŒ©‚¦‚È‚¢B
-            //   Max(0, ...) ‚ÍA”{—¦‚ª1‚æ‚è¬‚³‚­‚È‚Á‚½‚Æ‚«‚ÉAƒ}ƒCƒiƒX‚É‚È‚ç‚È‚¢‚æ‚¤‚É‚·‚éB
+            // â˜…ã“ã“ãŒä»Šå›ã®å¤‰æ›´ã®ä¸­å¿ƒ: å€ç‡ã‹ã‚‰1ã‚’å¼•ã„ã¦ã€ã€Œæ‹ã§ä¸Šä¹—ã›ã•ã‚ŒãŸåˆ†ã€ã ã‘ã‚’å–ã‚Šå‡ºã™ã€‚
+            //   æ™®æ®µã¯ 1 - 1 = 0 ãªã®ã§ã€ãƒ“ãƒ¼ãƒ ã¯è¦‹ãˆãªã„ã€‚
+            //   Max(0, ...) ã¯ã€å€ç‡ãŒ1ã‚ˆã‚Šå°ã•ããªã£ãŸã¨ãã«ã€ãƒã‚¤ãƒŠã‚¹ã«ãªã‚‰ãªã„ã‚ˆã†ã«ã™ã‚‹ã€‚
             float pulse = Mathf.Max(0f, ratio - 1f);
 
             float strength = brightness * (restBrightness + pulse);
 
-            // Œ©‚¦‚È‚¢‚Æ‚«‚ÍAƒr[ƒ€‚Ì•`‰æ©‘Ì‚ğ~‚ß‚éi“§–¾‚È•¨‚ğ•`‚­–³‘Ê‚ğÈ‚­j
+            // è¦‹ãˆãªã„ã¨ãã¯ã€ãƒ“ãƒ¼ãƒ ã®æç”»è‡ªä½“ã‚’æ­¢ã‚ã‚‹ï¼ˆé€æ˜ãªç‰©ã‚’æãç„¡é§„ã‚’çœãï¼‰
             _beamRenderer.enabled = strength > 0.001f;
             if (!_beamRenderer.enabled) return;
 
@@ -89,7 +89,7 @@ namespace LiveStage.Stage
             if (_mesh != null) Destroy(_mesh);
         }
 
-        /// ŒõŒ¹‚ğ’¸“_‚É‚µ‚½‰~‚·‚¢‚ğì‚éBZ²‚Ì•ûŒüiƒ‰ƒCƒg‚ÌŒü‚«j‚ÉL‚Ñ‚éB
+        /// å…‰æºã‚’é ‚ç‚¹ã«ã—ãŸå††ã™ã„ã‚’ä½œã‚‹ã€‚Zè»¸ã®æ–¹å‘ï¼ˆãƒ©ã‚¤ãƒˆã®å‘ãï¼‰ã«ä¼¸ã³ã‚‹ã€‚
         private static Mesh BuildCone(float length, float outerAngleDeg, int segments)
         {
             float halfAngle = outerAngleDeg * 0.5f * Mathf.Deg2Rad;

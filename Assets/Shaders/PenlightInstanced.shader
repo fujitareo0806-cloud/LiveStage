@@ -17,7 +17,7 @@ Shader "LiveStage/PenlightInstanced"
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            // šd—v: ‚±‚ê‚ªGPU Instancing‚ğ—LŒø‚É‚·‚ééŒ¾
+            // â˜…é‡è¦: ã“ã‚ŒãŒGPU Instancingã‚’æœ‰åŠ¹ã«ã™ã‚‹å®£è¨€
             #pragma multi_compile_instancing
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
@@ -25,17 +25,17 @@ Shader "LiveStage/PenlightInstanced"
             struct Attributes
             {
                 float4 positionOS : POSITION;
-                UNITY_VERTEX_INPUT_INSTANCE_ID // ‰½”Ô–Ú‚ÌƒCƒ“ƒXƒ^ƒ“ƒX‚©‚ğó‚¯æ‚é
+                UNITY_VERTEX_INPUT_INSTANCE_ID // ä½•ç•ªç›®ã®ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã‹ã‚’å—ã‘å–ã‚‹
             };
 
             struct Varyings
             {
                 float4 positionCS : SV_POSITION;
-                UNITY_VERTEX_INPUT_INSTANCE_ID // ƒtƒ‰ƒOƒƒ“ƒgƒVƒF[ƒ_[‚Öˆø‚«Œp‚®
+                UNITY_VERTEX_INPUT_INSTANCE_ID // ãƒ•ãƒ©ã‚°ãƒ¡ãƒ³ãƒˆã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã¸å¼•ãç¶™ã
             };
 
-            // šd—v: ƒCƒ“ƒXƒ^ƒ“ƒX‚²‚Æ‚Éˆá‚¤’l‚ğ‚Ä‚é•Ï”B
-            //   ƒXƒNƒŠƒvƒg‚©‚ç“n‚µ‚½F‚Ì”z—ñ‚ªA‚±‚±‚É“ü‚éB
+            // â˜…é‡è¦: ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã”ã¨ã«é•ã†å€¤ã‚’æŒã¦ã‚‹å¤‰æ•°ã€‚
+            //   ã‚¹ã‚¯ãƒªãƒ—ãƒˆã‹ã‚‰æ¸¡ã—ãŸè‰²ã®é…åˆ—ãŒã€ã“ã“ã«å…¥ã‚‹ã€‚
             UNITY_INSTANCING_BUFFER_START(Props)
                 UNITY_DEFINE_INSTANCED_PROP(float4, _Color)
             UNITY_INSTANCING_BUFFER_END(Props)
@@ -45,7 +45,7 @@ Shader "LiveStage/PenlightInstanced"
                 Varyings output;
                 UNITY_SETUP_INSTANCE_ID(input);
                 UNITY_TRANSFER_INSTANCE_ID(input, output);
-                // ’¸“_‚ğAƒ[ƒ‹ƒh‹óŠÔ‚ğŒo‚ÄA‰æ–Êã‚ÌˆÊ’u‚Ö•ÏŠ·‚·‚é
+                // é ‚ç‚¹ã‚’ã€ãƒ¯ãƒ¼ãƒ«ãƒ‰ç©ºé–“ã‚’çµŒã¦ã€ç”»é¢ä¸Šã®ä½ç½®ã¸å¤‰æ›ã™ã‚‹
                 output.positionCS = TransformObjectToHClip(input.positionOS.xyz);
                 return output;
             }
@@ -53,7 +53,7 @@ Shader "LiveStage/PenlightInstanced"
             half4 frag(Varyings input) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(input);
-                // ‚±‚ÌƒCƒ“ƒXƒ^ƒ“ƒX—p‚ÌF‚ğæ‚èo‚µ‚ÄA‚»‚Ì‚Ü‚Üo—Í‚·‚éiŒõ‚ÌŒvZ‚È‚µj
+                // ã“ã®ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ç”¨ã®è‰²ã‚’å–ã‚Šå‡ºã—ã¦ã€ãã®ã¾ã¾å‡ºåŠ›ã™ã‚‹ï¼ˆå…‰ã®è¨ˆç®—ãªã—ï¼‰
                 return UNITY_ACCESS_INSTANCED_PROP(Props, _Color);
             }
             ENDHLSL

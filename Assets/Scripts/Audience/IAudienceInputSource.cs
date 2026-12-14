@@ -1,13 +1,13 @@
-using System;
+﻿using System;
 
 namespace LiveStage.Audience
 {
-    /// ���d�v: �ϋq�̓��͌��𒊏ۉ�����C���^�[�t�F�[�X�B
-    ///   ���o���鑤�́u������������������v������m���Ă���΂悢�B
-    ///   �[���ϋq�ł��AWebSocket�ł��A�����ւ��邾���œ����B
+    /// ★重要: 観客の入力元を抽象化するインターフェース。
+    ///   演出する側は「これを実装した何か」だけを知っていればよい。
+    ///   擬似観客でも、WebSocketでも、差し替えるだけで動く。
     public interface IAudienceInputSource
     {
-        /// ���͂��͂����Ƃ��ɔ��΂���C�x���g�B
+        /// 入力が届いたときに発火するイベント。
         event Action<AudienceEvent> OnEventReceived;
 
         void Connect();
