@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<title>LiveStage 作品概要</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 13mm; }
+
+  :root{
+    --accent:#962B55;        /* 見出しバー・ラベル・矢印 */
+    --accent-soft:#FDEEF3;   /* 表の強調行 */
+    --ink:#202028;           /* 本文 */
+    --muted:#6B6B73;         /* 注記・キャプション */
+    --rule:#D8D8E0;          /* 罫線 */
+    --th:#F3F4F8;            /* 表ヘッダー */
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{ margin:0; padding:0; }
+
+  body{
+    /* Windows の Chrome で開くと元の PDF と同じ游ゴシックで出ます。
+       それ以外の環境では Noto Sans CJK JP にフォールバックします。 */
+    font-family:"Yu Gothic","YuGothic","Meiryo","Noto Sans CJK JP","Noto Sans JP",sans-serif;
+    font-size:9.5pt;
+    line-height:1.65;
+    color:var(--ink);
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+
+  /* ---------- ヘッダー ---------- */
+  h1{
+    font-size:26pt;
+    font-weight:700;
+    letter-spacing:.01em;
+    margin:0 0 2pt;
+    line-height:1.15;
+  }
+  .subtitle{
+    font-size:10pt;
+    color:#3A3A44;
+    margin:0 0 9pt;
+  }
+  .rule{
+    border:0;
+    border-top:1.6pt solid var(--accent);
+    margin:0 0 9pt;
+  }
+  .meta{
+    margin:0 0 4pt;
+    font-size:9.5pt;
+  }
+  .meta .label{
+    color:var(--accent);
+    font-weight:700;
+    margin-right:.35em;
+  }
+  .meta .gap{ display:inline-block; width:1.6em; }
+  .meta a{ color:var(--ink); }
+
+  /* ---------- セクション見出し ---------- */
+  h2{
+    font-size:12pt;
+    font-weight:700;
+    margin:11pt 0 5pt;
+    padding-left:8pt;
+    border-left:3.2pt solid var(--accent);
+    line-height:1.3;
+  }
+
+  p{ margin:0 0 5pt; }
+
+  /* ---------- スクリーンショット ---------- */
+  .shots{
+    display:grid;
+    grid-template-columns:58fr 41fr;
+    column-gap:6pt;
+    align-items:start;
+  }
+  .shots img{ width:100%; display:block; }
+  .cap{
+    font-size:8pt;
+    color:var(--muted);
+    margin:2pt 0 6pt;
+    line-height:1.4;
+  }
+  .note{
+    font-size:8.5pt;
+    color:var(--muted);
+    margin:2pt 0 0;
+  }
+
+  /* ---------- 箇条書き ---------- */
+  ul{ margin:0; padding-left:1.15em; list-style:none; }
+  li{ margin:0 0 2.5pt; position:relative; }
+  ul:not(.notes) > li::before{
+    content:"";
+    position:absolute;
+    left:-0.92em;
+    top:.55em;
+    width:2.7pt;
+    height:2.7pt;
+    border-radius:50%;
+    background:var(--ink);
+  }
+
+  .cols2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    column-gap:14pt;
+  }
+
+  /* 注記（»） */
+  .notes{ list-style:none; padding-left:0; margin:5pt 0 0; }
+  .notes li{
+    font-size:8.5pt;
+    color:var(--muted);
+    line-height:1.5;
+    padding-left:1.1em;
+    position:relative;
+    margin-bottom:3pt;
+  }
+  .notes li::before{
+    content:"»";
+    position:absolute;
+    left:0;
+    color:var(--accent);
+  }
+  .notes li.new{ color:var(--ink); }
+
+  /* ---------- 表 ---------- */
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:9pt;
+    margin-top:3pt;
+  }
+  th,td{
+    border:.6pt solid var(--rule);
+    padding:3.5pt 6pt;
+    vertical-align:top;
+    line-height:1.5;
+  }
+  th{
+    background:var(--th);
+    text-align:left;
+    font-weight:700;
+  }
+  td.num,th.num{ text-align:right; }
+  tr.best td{ background:var(--accent-soft); font-weight:700; }
+  td.time{ white-space:nowrap; }
+
+  /* ---------- フロー図 ---------- */
+  .flow{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:3.5pt;
+    margin:4pt 0 6pt;
+  }
+  .flow .box{
+    border:.7pt solid #C9C9D2;
+    border-radius:3pt;
+    padding:2.2pt 5.5pt;
+    font-size:8pt;
+    white-space:nowrap;
+  }
+  .flow .arrow{ color:var(--accent); font-size:9.5pt; }
+  .flow .step{ display:inline-flex; align-items:center; gap:3.5pt; }
+
+  /* ---------- フッター ---------- */
+  .footer{
+    font-size:8.5pt;
+    color:var(--muted);
+    margin-top:11pt;
+    line-height:1.55;
+  }
+  .footer a{ color:var(--muted); }
+
+  .page-break{ break-before:page; }
+</style>
+</head>
+<body>
+
+<h1>LiveStage</h1>
+<p class="subtitle">観客がスマホから参加できる、ファン参加型の3Dバーチャルライブ</p>
+<hr class="rule" />
+
+<p class="meta">
+  <span class="label">制作</span>藤田 玲央（個人制作）<span class="gap"></span>
+  <span class="label">期間</span>2026年10月〜（制作中）<span class="gap"></span>
+  <span class="label">環境</span>Unity 6（URP）/ C# / Node.js（ws）
+</p>
+<p class="meta">
+  <span class="label">GitHub</span><a href="https://github.com/fujitareo0806-cloud/LiveStage">github.com/fujitareo0806-cloud/LiveStage</a><span class="gap"></span>
+  <span class="label">添付</span>デモ動画 LiveStage_デモ動画.mp4（約1分12秒）
+</p>
+
+<h2>どんな作品か</h2>
+<p>観客がスマートフォンのブラウザから<strong>ペンライトの色</strong>と<strong>歓声</strong>を送ると、Unity上のライブ会場にリアルタイムで反映されます。アプリのインストールは不要です。拍に合わせてライトと光の筋（ビーム）が明滅し、観客の歓声から計算した<strong>盛り上がり度</strong>によって演出が変化します。VTuberの3Dライブで「見ているだけでなく、ファンの応援が会場に届く体験」を作りたいと考えて制作しました。</p>
+
+<h2>スクリーンショット</h2>
+<div class="shots">
+  <div>
+    <img src="images/cam_wide.png" alt="客席の後ろから" />
+    <p class="cap">客席の後ろから（ペンライト5,000本規模の客席）</p>
+  </div>
+  <div>
+    <img src="images/cam_close.png" alt="アバターに寄ったカメラ" />
+    <p class="cap">アバターに寄ったカメラ</p>
+    <img src="images/cam_stage.png" alt="ステージからの見渡し" />
+    <p class="cap">ステージからの見渡し</p>
+  </div>
+</div>
+<p class="note">アバターは現在、仮のモデル（カプセル）です。演出と仕組みづくりを優先しました。</p>
+
+<h2>主な機能</h2>
+<div class="cols2">
+  <ul>
+    <li>スマホのブラウザからペンライトの色・歓声を送信（WebSocket）</li>
+    <li>5,000本規模のペンライトを<strong>GPU Instancing</strong>で描画</li>
+    <li>曲の再生位置に同期したライトの明滅と、拍のときだけ見える光の筋</li>
+  </ul>
+  <ul>
+    <li>歓声で変わる「盛り上がり度」に、ライト・ビーム・アバターが連動</li>
+    <li>Timelineによる3台のカメラの切り替え</li>
+    <li>擬似観客と実際の観客を混在させられる入力設計</li>
+  </ul>
+</div>
+
+<h2>デモ動画の見どころ</h2>
+<table>
+  <thead>
+    <tr><th style="width:15%">時間</th><th>内容</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="time">0:00〜0:30</td><td>ライブ演出（音あり）：曲の再生位置に同期したライト・ビームの明滅、Timelineによるカメラの切り替え、客席のペンライト</td></tr>
+    <tr><td class="time">0:30〜1:12</td><td>観客の参加：ブラウザで色や歓声を送ると、Unityの会場に反映される様子（左：Unity、右：ファン用ページ。BPMで動作する版で撮影）</td></tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<h2>技術の見どころ1：計測にもとづく描画の最適化</h2>
+<p>5,000本のペンライトを素直に描くと約7,000回の描画命令が発生し、動作が重くなりました。Statsで計測し、原因を「GameObjectを1本ずつ処理する設計」と考えて、3つの方式を同じ条件で比較しました。</p>
+<table>
+  <thead>
+    <tr>
+      <th>方式</th>
+      <th class="num" style="width:18%">1フレームの時間</th>
+      <th class="num" style="width:12%">Batches</th>
+      <th class="num" style="width:15%">SetPass calls</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>① GameObject ＋ MaterialPropertyBlock</td><td class="num">24.8〜52.3 ms</td><td class="num">6,982</td><td class="num">約5,940</td></tr>
+    <tr><td>② ペンライトごとのマテリアル（SRP Batcher）</td><td class="num">43.3〜53.0 ms</td><td class="num">6,982</td><td class="num">50</td></tr>
+    <tr class="best"><td>③ GPU Instancing（専用シェーダー）</td><td class="num">約5.2 ms</td><td class="num">36</td><td class="num">27</td></tr>
+  </tbody>
+</table>
+<ul class="notes">
+  <li>条件：ペンライト5,000本、Unityエディタ（Gameビュー 800×450）、RTX 3060 Ti。③は3回計測の中央値（4.6〜7.4 ms）。Unity 2022.3で計測。</li>
+  <li>②はSetPass callsが減ってもメインスレッドの時間が変わらなかったため、「1本ずつ処理する設計そのもの」が限界と判断し、③に切り替えました。</li>
+  <li>①②は同じ条件でも測定がぶれたため、1回で結論を出さず、条件をそろえて再計測し範囲で示しています。</li>
+  <li class="new">Unity 6（6000.6.10f1）へ移行後、同じ条件で測り直しました。③が1.9〜2.1 ms で最速という<strong>順位と結論は変わりません</strong>。③は520本でも5,000本でもフレーム時間がほぼ同じでした。計測値の詳細はGitHubのREADMEに記載しています。</li>
+</ul>
+
+<h2>技術の見どころ2：差し替えられる入力設計と通信</h2>
+<div class="flow">
+  <span class="box">ファンのブラウザ</span>
+  <span class="step"><span class="arrow">→</span><span class="box">中継サーバー（Node.js + ws）</span></span>
+  <span class="step"><span class="arrow">→</span><span class="box">WebSocketAudienceInputSource</span></span>
+  <span class="step"><span class="arrow">→</span><span class="box">CompositeAudienceInput</span></span>
+  <span class="step"><span class="arrow">→</span><span class="box">ペンライト / 盛り上がり度 / 演出</span></span>
+</div>
+<ul>
+  <li>観客の入力を <strong>IAudienceInputSource</strong> で抽象化。擬似観客・WebSocket・その両方を束ねる入力を、演出側のコードを変えずに差し替えられます。</li>
+  <li>受信は<strong>別スレッド</strong>で行い、ConcurrentQueue経由でメインスレッドへ渡します。メッセージはバイト列を直接解析し、受信のたびの文字列生成（GC Alloc）を避けました。</li>
+  <li>サーバー側で連打の制限と、想定外の入力の破棄を行います。</li>
+</ul>
+
+<h2>技術の見どころ3：演出</h2>
+<ul>
+  <li><strong>拍の時計</strong>：経過時間から拍の位置を直接計算し、誤差が積み重ならないようにしました。曲に合わせる版（AudioBeatClock）では、オーディオの時計（AudioSettings.dspTime）で再生開始時刻を予約し、そこから拍を計算します。dspTimeは数十ミリ秒ごとにしか進まないため、毎フレームの経過時間で補間し、ずれだけを少しずつ補正して、ライトがカクつかないようにしました。拍の時計はIBeatSourceで抽象化し、BPMだけで動く版と差し替えられます。</li>
+  <li><strong>光の筋（ビーム）</strong>：URPには標準のボリュメトリックライトがないため、スポットライトの角度と長さから円すいメッシュを生成し、加算合成の自作シェーダーで表現しました。</li>
+  <li><strong>盛り上がり度</strong>：歓声を指数的に減衰させながら集計し、ライトの強さ・アバターの跳ね・ビームの揺れに反映しています。</li>
+</ul>
+
+<h2>設計上の判断と、今後の予定</h2>
+<div class="cols2">
+  <ul class="notes">
+    <li>描画命令を減らすことを優先し、ペンライトごとの視錐台カリングはしていません。</li>
+    <li>通信に認証はありません（小規模なデモを想定）。</li>
+  </ul>
+  <ul>
+    <li>ビルドしたアプリでの性能の再計測</li>
+    <li>VRMアバターの読み込み、権利を確認した楽曲への差し替え</li>
+  </ul>
+</div>
+
+<p class="footer">ソースコードとREADME（設計・計測の詳細）は GitHub で公開しています：<a href="https://github.com/fujitareo0806-cloud/LiveStage">https://github.com/fujitareo0806-cloud/LiveStage</a> 。第三者の素材（モデル・音源など）は使用していません。</p>
+
+</body>
+</html>
